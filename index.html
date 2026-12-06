@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Longway Apps · Android apps</title>
+<meta name="description" content="Longway Apps builds Android apps for Google Play.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 4 7v8c0 7.5 5.1 13.7 12 15 6.9-1.3 12-7.5 12-15V7L16 2z' fill='%23176b5b'/%3E%3Cpath d='m11 16 3.5 3.5L21 13' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root { --bg:#f6f4ef; --surface:#fff; --ink:#1c1f1e; --ink-2:#4a524f; --ink-3:#7a8380; --line:#e3dfd6; --accent:#176b5b;
+    --serif:"Iowan Old Style","Charter","Palatino Linotype",Palatino,Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#111413; --surface:#181c1b; --ink:#e9ece9; --ink-2:#b4bcb8; --ink-3:#849089; --line:#2a302e; --accent:#5cc4a8; } }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; display:flex; flex-direction:column; background:var(--bg); color:var(--ink); font:17px/1.7 var(--sans); }
+  main { flex:1; width:100%; max-width:760px; margin:0 auto; padding:96px 24px 64px; }
+  .eyebrow { font:600 13px/1 var(--sans); letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin:0 0 18px; }
+  h1 { font:500 clamp(40px,7vw,64px)/1.05 var(--serif); letter-spacing:-.02em; margin:0 0 18px; }
+  p.lede { font-size:20px; color:var(--ink-2); margin:0 0 48px; max-width:52ch; }
+  h2 { font:600 12px/1 var(--sans); letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3); margin:0 0 14px; }
+  .apps { list-style:none; margin:0 0 48px; padding:0; display:grid; gap:12px; }
+  .apps a, .apps div { display:flex; align-items:center; gap:16px; padding:18px 20px; background:var(--surface); border:1px solid var(--line); border-radius:14px; color:var(--ink); text-decoration:none; }
+  .apps a:hover { border-color:var(--accent); }
+  .apps .ico { width:44px; height:44px; border-radius:11px; background:var(--accent); flex:none; }
+  .apps b { display:block; font-weight:600; }
+  .apps span { font-size:14.5px; color:var(--ink-3); }
+  .links { display:flex; flex-wrap:wrap; gap:12px; }
+  .links a { color:var(--ink); text-decoration:none; border:1px solid var(--line); background:var(--surface); padding:11px 18px; border-radius:999px; font-weight:500; font-size:15px; }
+  .links a:hover { border-color:var(--accent); color:var(--accent); }
+  footer { border-top:1px solid var(--line); padding:24px; text-align:center; font-size:14px; color:var(--ink-3); }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">Android developer</p>
+  <h1>Longway Apps</h1>
+  <p class="lede">Simple, useful Android apps, published on Google Play.</p>
+
+  <h2>Apps</h2>
+  <ul class="apps">
+    <!-- Add one <li> per app. Replace the link with the app's Google Play URL. -->
+    <li><div><span class="ico"></span><span><b>Coming soon</b><span>Our first app is on its way to Google Play.</span></span></div></li>
+  </ul>
+
+  <h2>Legal</h2>
+  <div class="links">
+    <a href="privacy-policy.html">Privacy Policy</a>
+    <a href="privacy-policy.html?lang=vi">Chính sách quyền riêng tư</a>
+    <a href="terms.html">Terms of Service</a>
+    <a href="terms.html?lang=vi">Điều khoản sử dụng</a>
+    <a href="mailto:longwayapps.dev@gmail.com">Contact</a>
+  </div>
+</main>
+<footer>© 2026 Longway Apps</footer>
+</body>
+</html>
