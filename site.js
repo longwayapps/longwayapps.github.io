@@ -41,6 +41,6 @@
   spy();
 
   var top = document.querySelector('.top');
-  top.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
-  window.addEventListener('scroll', function () { top.classList.toggle('show', window.scrollY > 900); }, { passive: true });
+  if (top) top.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  if (top) window.addEventListener('scroll', function () { top.classList.toggle('show', window.scrollY > 900); }, { passive: true });
 })();
