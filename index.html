@@ -17,6 +17,8 @@
 <meta property="og:image" content="https://longwayapps.github.io/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/fraunces-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>
   (function () {
     var p = new URLSearchParams(location.search).get('lang');
@@ -29,103 +31,322 @@
 </script>
 <link rel="stylesheet" href="site.css">
 <style>
-  .nav { display: flex; gap: 4px; margin-right: 8px; }
-  .nav a { color: var(--ink-2); text-decoration: none; font-size: 15px; font-weight: 500; padding: 8px 12px; border-radius: 999px; }
+  :root {
+    --night: #0a1210;
+    --night-2: #0f1d19;
+    --mint: #5cc4a8;
+    --mint-hi: #9be8cf;
+    --gold: #e6c27a;
+    --on-night: #eef3f1;
+    --on-night-2: #a9b8b2;
+    --on-night-3: #6f817a;
+    --glass: rgba(255,255,255,.06);
+    --glass-line: rgba(255,255,255,.12);
+    --ease: cubic-bezier(.2,.7,.2,1);
+  }
+  body { font-feature-settings: "cv11", "ss01"; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+  /* header */
+  .nav { display: flex; gap: 2px; margin-right: 8px; }
+  .nav a { color: var(--ink-2); text-decoration: none; font-size: 15px; font-weight: 500; padding: 8px 14px; border-radius: 999px; transition: color .2s, background .2s; }
   .nav a:hover { color: var(--ink); background: var(--surface); }
 
-  /* hero */
-  .home-hero { position: relative; max-width: 1160px; margin: 0 auto; padding: 96px 24px 88px; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 48px; align-items: center; }
-  .home-hero h1 { max-width: 12ch; font-size: clamp(46px, 7vw, 84px); margin-bottom: 24px; }
-  .home-hero h1 em { font-style: italic; color: var(--accent); }
-  .home-hero .lede { margin-bottom: 34px; }
-  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
-  .btn.ghost { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
-  .btn.ghost:hover { border-color: var(--ink-3); }
-  .road { width: 100%; height: auto; max-width: 460px; justify-self: end; }
-  .road .path { stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: draw 2.4s .2s cubic-bezier(.6,.1,.2,1) forwards; }
-  .road .dot { opacity: 0; animation: pop .5s 2.4s ease-out forwards; transform-origin: center; transform-box: fill-box; }
+  /* ───────── HERO ───────── */
+  .hero-shell { padding: 16px; }
+  .hero {
+    position: relative; isolation: isolate; overflow: hidden;
+    max-width: 1280px; margin: 0 auto; border-radius: 34px;
+    background: radial-gradient(120% 120% at 80% 0%, #143a31 0%, var(--night-2) 42%, var(--night) 100%);
+    color: var(--on-night);
+    box-shadow: 0 1px 0 rgba(255,255,255,.06) inset, 0 40px 80px -40px rgba(10,18,16,.55);
+  }
+  .hero .bg-grid {
+    position: absolute; inset: 0; z-index: -2; pointer-events: none;
+    background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 70% at 72% 40%, #000 15%, transparent 75%);
+            mask-image: radial-gradient(ellipse 70% 70% at 72% 40%, #000 15%, transparent 75%);
+  }
+  .hero .aurora { position: absolute; z-index: -3; border-radius: 50%; filter: blur(70px); pointer-events: none; }
+  .hero .a1 { width: 520px; height: 520px; right: -60px; top: -120px; background: radial-gradient(circle, rgba(92,196,168,.55), transparent 65%); animation: drift1 16s ease-in-out infinite; }
+  .hero .a2 { width: 420px; height: 420px; left: 30%; bottom: -220px; background: radial-gradient(circle, rgba(230,194,122,.22), transparent 65%); animation: drift2 20s ease-in-out infinite; }
+  .hero .grain {
+    position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .07; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+  .hero .spot {
+    position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .4s;
+    background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), rgba(155,232,207,.10), transparent 60%);
+  }
+  .hero:hover .spot { opacity: 1; }
+  .hero .road-line { position: absolute; left: -2%; bottom: 6%; width: 104%; height: auto; z-index: -1; pointer-events: none; opacity: .55; }
+  .road-line path { stroke-dasharray: 2200; stroke-dashoffset: 2200; animation: draw 3.2s .3s var(--ease) forwards; }
   @keyframes draw { to { stroke-dashoffset: 0; } }
-  @keyframes pop { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: scale(1); } }
+  @keyframes drift1 { 50% { transform: translate(-60px, 50px) scale(1.1); } }
+  @keyframes drift2 { 50% { transform: translate(80px, -40px) scale(1.15); } }
 
-  /* sections */
-  .sec { max-width: 1160px; margin: 0 auto; padding: 72px 24px; }
-  .sec-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 32px; margin-bottom: 36px; }
-  .sec-head h2 { font: 500 clamp(32px, 4.4vw, 46px)/1.1 var(--serif); letter-spacing: -.015em; margin: 0; max-width: 18ch; }
-  .sec-head p { color: var(--ink-2); max-width: 46ch; margin: 0; }
-  .rule { border: 0; border-top: 1px solid var(--line); max-width: 1112px; margin: 0 auto; }
+  .hero-in { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 40px; align-items: center; padding: 96px 64px 104px; min-height: 680px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px 7px 8px; border-radius: 999px;
+    background: var(--glass); border: 1px solid var(--glass-line); color: var(--on-night-2);
+    font: 500 13.5px/1 var(--sans); letter-spacing: .01em; backdrop-filter: blur(8px); margin: 0 0 28px;
+  }
+  .pill b { display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; border-radius: 999px; background: rgba(92,196,168,.16); color: var(--mint-hi); font-weight: 600; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+  .pill b::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 0 rgba(92,196,168,.6); animation: ping 2s infinite; }
+  @keyframes ping { 70% { box-shadow: 0 0 0 7px rgba(92,196,168,0); } 100% { box-shadow: 0 0 0 0 rgba(92,196,168,0); } }
 
-  .principles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-  .principles .card { padding: 26px 22px; }
-  .principles .num { font: 500 13px/1 var(--mono); color: var(--accent); display: block; margin-bottom: 26px; }
-  .principles h3 { font-size: 18px; margin-bottom: 8px; }
-  .principles p { font-size: 15px; }
+  .hero h1 {
+    font: 400 clamp(48px, 6.2vw, 90px)/1.0 var(--serif); letter-spacing: -.022em; color: var(--on-night);
+    max-width: 11ch; margin: 0 0 26px; font-variation-settings: "opsz" 144;
+  }
+  .hero h1 em {
+    font-style: italic; font-weight: 300;
+    background: linear-gradient(100deg, var(--mint-hi) 10%, var(--mint) 55%, #c9e9a8 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    padding-right: .06em;
+  }
+  .hero .lede { color: var(--on-night-2); font-size: 19.5px; line-height: 1.65; max-width: 46ch; margin: 0 0 36px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn-x {
+    position: relative; display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
+    font: 600 15.5px/1 var(--sans); padding: 16px 24px; border-radius: 999px; transition: transform .25s var(--ease), box-shadow .25s, background .25s, border-color .25s;
+  }
+  .btn-x svg { width: 18px; height: 18px; transition: transform .25s var(--ease); }
+  .btn-x:hover svg { transform: translateX(3px); }
+  .btn-x.primary { background: linear-gradient(180deg, #74d6bb, var(--mint)); color: #06231c; box-shadow: 0 10px 30px -8px rgba(92,196,168,.65), inset 0 1px 0 rgba(255,255,255,.5); }
+  .btn-x.primary:hover { transform: translateY(-2px); box-shadow: 0 16px 40px -10px rgba(92,196,168,.8), inset 0 1px 0 rgba(255,255,255,.5); }
+  .btn-x.glass { background: var(--glass); color: var(--on-night); border: 1px solid var(--glass-line); backdrop-filter: blur(8px); }
+  .btn-x.glass:hover { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.22); transform: translateY(-2px); }
+  .trust { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 40px 0 0; padding: 0; list-style: none; color: var(--on-night-2); font-size: 14.5px; }
+  .trust li { display: inline-flex; align-items: center; gap: 8px; }
+  .trust svg { width: 17px; height: 17px; color: var(--mint); flex: none; }
 
-  /* app showcase */
-  .app-card { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--surface); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; }
-  .app-info { padding: 44px 40px; display: flex; flex-direction: column; gap: 18px; }
-  .app-top { display: flex; align-items: center; gap: 16px; }
-  .app-icon { width: 64px; height: 64px; border-radius: 16px; flex: none; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
-  .app-top h3 { font: 500 28px/1.15 var(--serif); margin: 0; letter-spacing: -.01em; }
-  .chip { display: inline-flex; align-items: center; gap: 8px; font: 600 12px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 7px 11px; border-radius: 999px; width: max-content; }
+  /* phone stack */
+  .stack { position: relative; height: 540px; perspective: 1800px; }
+  .stack-in { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .6s var(--ease); transform: rotateY(calc(var(--px, 0) * 6deg)) rotateX(calc(var(--py, 0) * -5deg)); }
+  .ph {
+    position: absolute; width: 236px; height: 484px; border-radius: 42px; padding: 10px;
+    background: linear-gradient(160deg, #2a3532, #121816 40%, #0b100e);
+    box-shadow: 0 50px 90px -30px rgba(0,0,0,.85), 0 0 0 1px rgba(255,255,255,.07), inset 0 1px 0 rgba(255,255,255,.12);
+  }
+  .ph .scr { position: relative; height: 100%; border-radius: 33px; overflow: hidden; background: linear-gradient(180deg, #0f1715, #0b100f); padding: 40px 16px 16px; display: flex; flex-direction: column; gap: 12px; }
+  .ph .scr::before { content: ""; position: absolute; top: 11px; left: 50%; width: 70px; height: 20px; margin-left: -35px; border-radius: 12px; background: #000; }
+  .ph .scr::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255,255,255,.07) 0%, transparent 35%); pointer-events: none; }
+  .ph.a { left: 50%; top: 10px; margin-left: -118px; z-index: 3; animation: bob 7s ease-in-out infinite; }
+  .ph.b { left: 0; top: 64px; transform: translateZ(-80px) rotate(-9deg) scale(.86); z-index: 2; filter: brightness(.82); animation: bob 8s -2s ease-in-out infinite; }
+  .ph.c { right: 0; top: 64px; transform: translateZ(-80px) rotate(9deg) scale(.86); z-index: 1; filter: brightness(.82); animation: bob 9s -4s ease-in-out infinite; }
+  @keyframes bob { 50% { translate: 0 -14px; } }
+
+  .s-cap { font: 600 10.5px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--mint); }
+  .s-title { font: 500 22px/1.1 var(--serif); color: var(--on-night); letter-spacing: -.01em; }
+  .sk { height: 8px; border-radius: 6px; background: rgba(255,255,255,.09); }
+  .sk.s { width: 46%; } .sk.m { width: 68%; } .sk.l { width: 88%; }
+  .ring {
+    align-self: center; width: 150px; height: 150px; border-radius: 50%; margin: 6px 0 2px;
+    background: conic-gradient(from 210deg, var(--mint-hi), var(--mint) 55%, rgba(255,255,255,.07) 0 100%);
+    display: grid; place-items: center; position: relative;
+    -webkit-mask: radial-gradient(circle, transparent 57px, #000 58px); mask: radial-gradient(circle, transparent 57px, #000 58px);
+  }
+  .ring-wrap { position: relative; display: grid; place-items: center; }
+  .ring-num { position: absolute; text-align: center; color: var(--on-night); font: 300 42px/1 var(--sans); letter-spacing: -.03em; font-feature-settings: "tnum"; }
+  .ring-num small { display: block; font: 600 10px/1 var(--sans); letter-spacing: .14em; color: var(--on-night-3); margin-top: 6px; text-transform: uppercase; }
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .tile { border-radius: 16px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.06); padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .bars { display: flex; align-items: flex-end; gap: 4px; height: 34px; }
+  .bars i { flex: 1; border-radius: 3px; background: rgba(92,196,168,.35); }
+  .bars i:nth-child(5) { background: var(--mint); }
+  .tgl { width: 34px; height: 20px; border-radius: 20px; background: var(--mint); position: relative; flex: none; }
+  .tgl::after { content: ""; position: absolute; right: 3px; top: 3px; width: 14px; height: 14px; border-radius: 50%; background: #06231c; }
+  .tgl.off { background: rgba(255,255,255,.14); }
+  .tgl.off::after { right: auto; left: 3px; background: #9aa7a2; }
+  .tabbar { margin-top: auto; display: flex; justify-content: space-around; padding: 10px 6px; border-radius: 18px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.06); }
+  .tabbar i { width: 22px; height: 22px; border-radius: 7px; background: rgba(255,255,255,.12); }
+  .tabbar i.on { background: var(--mint); box-shadow: 0 0 16px rgba(92,196,168,.6); }
+  .row { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 14px; background: rgba(255,255,255,.04); }
+  .row .ico { width: 30px; height: 30px; border-radius: 9px; background: rgba(92,196,168,.18); flex: none; }
+  .row .ico.g { background: rgba(230,194,122,.2); }
+  .row .lines { flex: 1; display: grid; gap: 6px; }
+  .chart { border-radius: 16px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.06); padding: 12px 10px 6px; }
+  .chips { display: flex; gap: 6px; }
+  .chips i { height: 22px; border-radius: 20px; background: rgba(255,255,255,.08); flex: 1; }
+  .chips i.on { background: rgba(92,196,168,.25); box-shadow: inset 0 0 0 1px rgba(92,196,168,.5); }
+  .float-badge {
+    position: absolute; z-index: 4; display: flex; align-items: center; gap: 10px; padding: 10px 14px 10px 10px; border-radius: 16px;
+    background: rgba(16,28,25,.72); border: 1px solid var(--glass-line); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 20px 40px -15px rgba(0,0,0,.6); color: var(--on-night); font: 600 13px/1.25 var(--sans);
+  }
+  .float-badge small { display: block; font-weight: 500; color: var(--on-night-3); font-size: 11.5px; }
+  .float-badge .bi { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; flex: none; }
+  .float-badge .bi svg { width: 17px; height: 17px; }
+  .fb1 { left: -4px; bottom: 84px; animation: bob 6s -1s ease-in-out infinite; }
+  .fb1 .bi { background: rgba(92,196,168,.2); color: var(--mint-hi); }
+  .fb2 { right: -8px; top: 36px; animation: bob 7.5s -3s ease-in-out infinite; }
+  .fb2 .bi { background: rgba(230,194,122,.2); color: var(--gold); }
+
+  /* ───────── TICKER ───────── */
+  .ticker { overflow: hidden; padding: 30px 0 6px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+  .track { display: flex; width: max-content; animation: slide 38s linear infinite; }
+  .ticker:hover .track { animation-play-state: paused; }
+  .track span { display: inline-flex; align-items: center; gap: 18px; padding-right: 18px; white-space: nowrap; font: 400 clamp(20px, 2.4vw, 28px)/1 var(--serif); color: var(--ink-3); letter-spacing: -.01em; }
+  .track span::after { content: "✦"; font-size: .55em; color: var(--accent); }
+  @keyframes slide { to { transform: translateX(-50%); } }
+
+  /* ───────── SECTIONS ───────── */
+  .sec { max-width: 1180px; margin: 0 auto; padding: 96px 24px; }
+  .sec-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: 16px 48px; margin-bottom: 44px; }
+  .kicker { display: inline-flex; align-items: center; gap: 10px; font: 600 12.5px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin: 0 0 16px; }
+  .kicker::before { content: ""; width: 22px; height: 1.5px; background: currentColor; }
+  .sec-head h2 { font: 400 clamp(36px, 4.6vw, 56px)/1.04 var(--serif); letter-spacing: -.025em; margin: 0; max-width: 16ch; font-variation-settings: "opsz" 144; }
+  .sec-head h2 em { font-style: italic; color: var(--accent); font-weight: 300; }
+  .sec-head p { color: var(--ink-2); margin: 0; max-width: 44ch; justify-self: end; font-size: 17.5px; }
+
+  /* apps */
+  .app-card {
+    position: relative; max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    background: var(--surface); border: 1px solid var(--line); border-radius: 28px; overflow: hidden;
+    box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 30px 60px -40px rgba(23,107,91,.35);
+  }
+  .app-info { padding: 52px 48px; display: flex; flex-direction: column; gap: 20px; }
+  .app-top { display: flex; align-items: center; gap: 18px; }
+  .app-icon { width: 68px; height: 68px; border-radius: 18px; flex: none; box-shadow: 0 10px 24px -6px rgba(15,42,36,.5); }
+  .app-top h3 { font: 400 32px/1.1 var(--serif); margin: 0; letter-spacing: -.02em; }
+  .chip { display: inline-flex; align-items: center; gap: 8px; font: 600 12px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 8px 12px; border-radius: 999px; width: max-content; }
   .chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: pulse 1.8s ease-in-out infinite; }
   @keyframes pulse { 50% { opacity: .3; } }
-  .app-info p { color: var(--ink-2); margin: 0; }
-  .feat { list-style: none; padding: 0; margin: 4px 0 0; display: grid; gap: 10px; }
-  .feat li { display: flex; gap: 12px; align-items: flex-start; color: var(--ink-2); font-size: 15.5px; line-height: 1.5; }
+  .app-info > p { color: var(--ink-2); margin: 0; font-size: 17px; }
+  .feat { list-style: none; padding: 0; margin: 6px 0 0; display: grid; gap: 14px; }
+  .feat li { display: flex; gap: 14px; align-items: flex-start; color: var(--ink-2); font-size: 16px; line-height: 1.5; }
   .feat li b { color: var(--ink); font-weight: 600; }
-  .feat svg { width: 20px; height: 20px; flex: none; color: var(--accent); margin-top: 1px; }
-  .app-visual { background: radial-gradient(120% 90% at 70% 20%, #1f3b34 0%, #111816 60%, #0c100f 100%); display: grid; place-items: center; padding: 40px 24px; min-height: 380px; }
-  .phone { width: 200px; height: 400px; border-radius: 34px; background: #0e1211; border: 7px solid #232b29; box-shadow: 0 30px 60px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.04); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; position: relative; }
-  .phone::before { content: ""; position: absolute; top: 9px; width: 56px; height: 14px; border-radius: 10px; background: #050706; }
-  .phone .deg { font: 300 34px/1 var(--sans); color: #e9ece9; font-feature-settings: "tnum"; letter-spacing: -.01em; }
-  .phone .deg small { font-size: 14px; color: #7f8b86; margin-left: 4px; }
-  .phone .tabs { position: absolute; bottom: 16px; display: flex; gap: 18px; }
-  .phone .tabs i { width: 22px; height: 4px; border-radius: 4px; background: #2b3532; }
-  .phone .tabs i.on { background: #5cc4a8; }
-  .bubble { animation: drift 5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-  @keyframes drift { 0%,100% { transform: translate(0,0); } 30% { transform: translate(9px,-6px); } 60% { transform: translate(-6px,5px); } }
+  .feat .fi { width: 34px; height: 34px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; flex: none; margin-top: -4px; }
+  .feat .fi svg { width: 18px; height: 18px; }
+  .app-visual { position: relative; overflow: hidden; background: radial-gradient(120% 90% at 70% 15%, #1f4238 0%, #111c19 55%, #0a100e 100%); display: grid; place-items: center; padding: 48px 24px; min-height: 440px; }
+  .app-visual::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.08) 1px, transparent 1px); background-size: 22px 22px; -webkit-mask-image: radial-gradient(circle at 50% 45%, #000, transparent 70%); mask-image: radial-gradient(circle at 50% 45%, #000, transparent 70%); }
+  .icons { position: relative; display: grid; grid-template-columns: repeat(3, 84px); gap: 18px; }
+  .icons .ai { width: 84px; height: 84px; border-radius: 24px; display: grid; place-items: center; background: linear-gradient(160deg, #1b2a26, #101715); box-shadow: 0 18px 30px -14px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.08), 0 0 0 1px rgba(255,255,255,.05); }
+  .icons .ai svg { width: 38px; height: 38px; }
+  .icons .ai.hero-ic { background: linear-gradient(160deg, #1f5a4b, #0f2a24); box-shadow: 0 22px 40px -14px rgba(92,196,168,.55), inset 0 1px 0 rgba(255,255,255,.18); }
+  .icons .ai.ghost { background: transparent; box-shadow: none; border: 1.5px dashed rgba(255,255,255,.16); color: rgba(255,255,255,.35); }
+  .icons .ai:nth-child(odd) { animation: bob 6s ease-in-out infinite; }
+  .icons .ai:nth-child(even) { animation: bob 7s -3s ease-in-out infinite; }
+  .visual-cap { position: absolute; bottom: 22px; left: 0; right: 0; text-align: center; color: #7f938c; font: 500 13px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; }
+  .more { margin-top: 18px; display: flex; align-items: center; gap: 14px; color: var(--ink-3); font-size: 15px; }
+  .more::before, .more::after { content: ""; flex: 1; border-top: 1px dashed var(--line); }
 
-  .more { margin-top: 14px; display: flex; align-items: center; gap: 14px; color: var(--ink-3); font-size: 15px; }
-  .more::before { content: ""; flex: 1; border-top: 1px dashed var(--line); }
-  .more::after { content: ""; flex: 1; border-top: 1px dashed var(--line); }
+  /* principles */
+  .principles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .pr {
+    position: relative; padding: 30px 26px 30px; border-radius: 22px; background: var(--surface); border: 1px solid var(--line);
+    transition: transform .35s var(--ease), box-shadow .35s, border-color .35s; overflow: hidden;
+  }
+  .pr::after { content: ""; position: absolute; inset: auto -40% -60% auto; width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle, var(--accent-soft), transparent 70%); opacity: 0; transition: opacity .35s; }
+  .pr:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); box-shadow: 0 24px 50px -30px rgba(23,107,91,.45); }
+  .pr:hover::after { opacity: 1; }
+  .pr .pr-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 34px; }
+  .pr .pi { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; color: #fff; background: linear-gradient(150deg, #2a8a74, #145c4e); box-shadow: 0 10px 22px -10px rgba(23,107,91,.8), inset 0 1px 0 rgba(255,255,255,.25); }
+  .pr .pi svg { width: 22px; height: 22px; }
+  .pr .num { font: 500 13px/1 var(--mono); color: var(--ink-3); }
+  .pr h3 { font: 500 21px/1.2 var(--serif); margin: 0 0 10px; letter-spacing: -.01em; }
+  .pr p { font-size: 15.5px; line-height: 1.6; color: var(--ink-2); margin: 0; position: relative; z-index: 1; }
+
+  /* process */
+  .steps { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; counter-reset: s; }
+  .steps::before { content: ""; position: absolute; top: 27px; left: 28px; right: 28px; height: 2px; background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 15%, transparent)); border-radius: 2px; }
+  .step { position: relative; }
+  .step .dot { position: relative; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--bg); border: 2px solid var(--accent); color: var(--accent); font: 500 18px/1 var(--serif); margin-bottom: 24px; }
+  .step:first-child .dot { background: var(--accent); color: var(--bg); box-shadow: 0 0 0 8px var(--accent-soft); }
+  .step h3 { font: 600 18px/1.3 var(--sans); margin: 0 0 8px; letter-spacing: -.01em; }
+  .step p { margin: 0; color: var(--ink-2); font-size: 15.5px; line-height: 1.6; }
 
   /* policies */
-  .docs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-  .doc { display: flex; gap: 18px; align-items: center; padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: var(--ink); transition: border-color .15s, transform .15s; }
-  .doc:hover { border-color: var(--accent); transform: translateY(-2px); }
-  .doc .ic { width: 46px; height: 46px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; flex: none; }
-  .doc .ic svg { width: 22px; height: 22px; }
-  .doc .t { display: block; font-size: 17px; font-weight: 600; color: var(--ink); }
-  .doc .d { display: block; font-size: 14.5px; color: var(--ink-3); }
-  .doc .arrow { margin-left: auto; color: var(--ink-3); font-size: 22px; transition: transform .15s; }
-  .doc:hover .arrow { transform: translateX(3px); color: var(--accent); }
+  .docs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .doc { position: relative; display: flex; gap: 20px; align-items: center; padding: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; text-decoration: none; color: var(--ink); transition: border-color .3s, transform .3s var(--ease), box-shadow .3s; }
+  .doc:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 24px 50px -30px rgba(23,107,91,.45); }
+  .doc .ic { width: 54px; height: 54px; border-radius: 16px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; flex: none; }
+  .doc .ic svg { width: 24px; height: 24px; }
+  .doc .t { display: block; font: 500 21px/1.25 var(--serif); color: var(--ink); letter-spacing: -.01em; margin-bottom: 4px; }
+  .doc .d { display: block; font-size: 15px; color: var(--ink-3); line-height: 1.5; }
+  .doc .langs { display: flex; gap: 6px; margin-top: 10px; }
+  .doc .langs i { font: 600 11px/1 var(--sans); font-style: normal; letter-spacing: .06em; padding: 5px 8px; border-radius: 6px; border: 1px solid var(--line); color: var(--ink-2); }
+  .doc .arrow { margin-left: auto; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line); color: var(--ink-2); flex: none; transition: all .3s var(--ease); }
+  .doc .arrow svg { width: 18px; height: 18px; }
+  .doc:hover .arrow { background: var(--accent); border-color: var(--accent); color: var(--bg); transform: rotate(-45deg); }
 
-  .contact-big { text-align: center; padding: 64px 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; }
-  .contact-big h2 { font: 500 clamp(32px, 4.4vw, 46px)/1.1 var(--serif); margin: 0 0 12px; letter-spacing: -.015em; }
-  .contact-big p { color: var(--ink-2); margin: 0 auto 28px; max-width: 46ch; }
+  /* contact */
+  .cta-band {
+    position: relative; isolation: isolate; overflow: hidden; text-align: center; color: var(--on-night);
+    padding: 88px 24px; border-radius: 34px;
+    background: radial-gradient(90% 140% at 50% 0%, #1a4a3e 0%, var(--night-2) 50%, var(--night) 100%);
+    box-shadow: 0 40px 80px -40px rgba(10,18,16,.55);
+  }
+  .cta-band::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 48px 48px; -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000, transparent 70%); mask-image: radial-gradient(ellipse at 50% 0%, #000, transparent 70%); }
+  .cta-band .glow { position: absolute; z-index: -1; left: 50%; top: -180px; width: 600px; height: 360px; margin-left: -300px; border-radius: 50%; background: radial-gradient(circle, rgba(92,196,168,.45), transparent 65%); filter: blur(40px); }
+  .cta-band h2 { font: 400 clamp(38px, 5vw, 64px)/1.04 var(--serif); letter-spacing: -.03em; margin: 0 0 16px; font-variation-settings: "opsz" 144; }
+  .cta-band h2 em { font-style: italic; font-weight: 300; color: var(--mint-hi); }
+  .cta-band p { color: var(--on-night-2); margin: 0 auto 34px; max-width: 48ch; font-size: 18px; }
+  .cta-band .cta { justify-content: center; }
+  .copy-note { display: block; margin-top: 16px; font-size: 13.5px; color: var(--on-night-3); min-height: 1.4em; }
 
-  /* scroll reveal (only when JS is on and motion is OK) */
+  /* footer */
+  .site-foot { border-top: 1px solid var(--line); margin-top: 24px; }
+  .foot-in { max-width: 1180px; margin: 0 auto; padding: 56px 24px 28px; display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 32px; }
+  .foot-brand p { color: var(--ink-3); font-size: 15px; margin: 14px 0 0; max-width: 32ch; line-height: 1.6; }
+  .foot-col h4 { font: 600 12.5px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin: 6px 0 18px; }
+  .foot-col a { display: block; color: var(--ink-2); text-decoration: none; font-size: 15px; padding: 5px 0; transition: color .2s; }
+  .foot-col a:hover { color: var(--accent); }
+  .foot-bottom { max-width: 1180px; margin: 0 auto; padding: 22px 24px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--ink-3); font-size: 14px; border-top: 1px solid var(--line); }
+
+  /* reveal */
   @media (prefers-reduced-motion: no-preference) {
-    html.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+    html.js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: calc(var(--d, 0) * 90ms); }
     html.js .reveal.in { opacity: 1; transform: none; }
+    html.js .hero .rise { opacity: 0; transform: translateY(18px); animation: rise 1s var(--ease) forwards; animation-delay: calc(var(--d, 0) * 110ms + 100ms); }
+    @keyframes rise { to { opacity: 1; transform: none; } }
   }
   @media (prefers-reduced-motion: reduce) {
-    .road .path { animation: none; stroke-dashoffset: 0; }
-    .road .dot { animation: none; opacity: 1; }
-    .bubble, .chip::before { animation: none; }
+    *, *::before, *::after { animation: none !important; }
+    .road-line path { stroke-dashoffset: 0; }
+    .track { flex-wrap: wrap; width: auto; }
   }
 
-  @media (max-width: 980px) {
-    .home-hero { grid-template-columns: 1fr; padding-top: 64px; }
-    .road { justify-self: start; max-width: 380px; }
+  @media (prefers-color-scheme: dark) {
+    .step:first-child .dot { color: #06231c; }
+    .pr .pi { background: linear-gradient(150deg, #3aa88c, #1a6a59); }
+  }
+
+  @media (max-width: 1040px) {
+    .hero-in { grid-template-columns: 1fr; padding: 72px 40px 56px; min-height: 0; }
+    .stack { height: 520px; max-width: 520px; width: 100%; margin: 0 auto; }
     .principles { grid-template-columns: repeat(2, 1fr); }
     .app-card { grid-template-columns: 1fr; }
     .nav { display: none; }
+    .foot-in { grid-template-columns: 1fr 1fr; }
+    .foot-brand { grid-column: 1 / -1; }
+  }
+  @media (max-width: 760px) {
+    .sec-head { grid-template-columns: 1fr; }
+    .sec-head p { justify-self: start; }
+    .steps { grid-template-columns: 1fr 1fr; row-gap: 40px; }
+    .steps::before { display: none; }
+    .docs { grid-template-columns: 1fr; }
   }
   @media (max-width: 600px) {
-    .principles, .docs { grid-template-columns: 1fr; }
-    .app-info { padding: 32px 24px; }
-    .sec { padding: 56px 20px; }
+    .hero-shell { padding: 10px; }
+    .hero { border-radius: 26px; }
+    .hero-in { padding: 52px 22px 36px; gap: 24px; }
+    .hero .lede { font-size: 17.5px; }
+    .stack { height: 520px; transform: scale(.8); transform-origin: top center; margin-bottom: -96px; }
+    .fb1 { left: 8px; } .fb2 { right: 8px; }
+    .principles { grid-template-columns: 1fr; }
+    .app-info { padding: 36px 24px; }
+    .app-visual { min-height: 340px; }
+    .icons { grid-template-columns: repeat(3, 72px); gap: 14px; }
+    .icons .ai { width: 72px; height: 72px; border-radius: 20px; }
+    .sec { padding: 72px 20px; }
+    .steps { grid-template-columns: 1fr; }
+    .cta-band { padding: 64px 20px; border-radius: 26px; }
+    .doc { padding: 22px; }
+    .foot-in { grid-template-columns: 1fr 1fr; }
   }
 </style>
 </head>
@@ -141,6 +362,8 @@
     <nav class="nav" aria-label="Sections">
       <a href="#apps"><span data-pane="en">Apps</span><span data-pane="vi">Ứng dụng</span></a>
       <a href="#principles"><span data-pane="en">Principles</span><span data-pane="vi">Nguyên tắc</span></a>
+      <a href="#process"><span data-pane="en">Process</span><span data-pane="vi">Quy trình</span></a>
+      <a href="#legal"><span data-pane="en">Policies</span><span data-pane="vi">Chính sách</span></a>
       <a href="#contact"><span data-pane="en">Contact</span><span data-pane="vi">Liên hệ</span></a>
     </nav>
     <div class="switch" role="group" aria-label="Language / Ngôn ngữ">
@@ -151,46 +374,106 @@
 </header>
 
 <main>
-  <section class="home-hero">
-    <div>
-      <p class="eyebrow"><span data-pane="en">Independent Android studio</span><span data-pane="vi">Studio ứng dụng Android độc lập</span></p>
-      <h1>
-        <span data-pane="en">Small tools, built to go <em>the long way.</em></span>
-        <span data-pane="vi">Công cụ nhỏ, bền bỉ <em>đi đường dài.</em></span>
-      </h1>
-      <p class="lede">
-        <span data-pane="en">We make focused Android apps that do one job well. They open fast, respect your privacy, and keep ads in their place.</span>
-        <span data-pane="vi">Chúng tôi làm những ứng dụng Android gọn nhẹ, làm tốt đúng một việc. Mở nhanh, tôn trọng quyền riêng tư và đặt quảng cáo đúng chỗ.</span>
-      </p>
-      <div class="cta">
-        <a class="btn" href="#apps"><span data-pane="en">See our apps</span><span data-pane="vi">Xem ứng dụng</span></a>
-        <a class="btn ghost" href="#contact"><span data-pane="en">Get in touch</span><span data-pane="vi">Liên hệ</span></a>
+  <!-- ───────── HERO ───────── -->
+  <div class="hero-shell">
+    <section class="hero" id="top">
+      <div class="aurora a1"></div><div class="aurora a2"></div>
+      <div class="bg-grid"></div><div class="grain"></div><div class="spot"></div>
+      <svg class="road-line" viewBox="0 0 1280 400" fill="none" aria-hidden="true" preserveAspectRatio="none">
+        <defs><linearGradient id="rl" x1="0" x2="1"><stop offset="0" stop-color="#5cc4a8" stop-opacity="0"/><stop offset=".5" stop-color="#5cc4a8" stop-opacity=".35"/><stop offset="1" stop-color="#9be8cf" stop-opacity=".7"/></linearGradient></defs>
+        <path d="M0 360C220 360 260 250 470 250S720 120 900 120 1120 30 1280 20" stroke="url(#rl)" stroke-width="2"/>
+      </svg>
+
+      <div class="hero-in">
+        <div>
+          <p class="pill rise" style="--d:0"><b><span data-pane="en">New</span><span data-pane="vi">Mới</span></b><span data-pane="en">Independent Android studio</span><span data-pane="vi">Studio ứng dụng Android độc lập</span></p>
+          <h1 class="rise" style="--d:1">
+            <span data-pane="en">Small tools, built to go <em>the long way.</em></span>
+            <span data-pane="vi">Công cụ nhỏ, bền bỉ <em>đi đường dài.</em></span>
+          </h1>
+          <p class="lede rise" style="--d:2">
+            <span data-pane="en">We craft focused Android apps that do one job beautifully. They open in a blink, respect your privacy and keep ads politely out of the way.</span>
+            <span data-pane="vi">Chúng tôi tạo ra những ứng dụng Android gọn gàng, làm thật tốt đúng một việc. Mở là dùng ngay, tôn trọng quyền riêng tư và đặt quảng cáo đúng chỗ.</span>
+          </p>
+          <div class="cta rise" style="--d:3">
+            <a class="btn-x primary" href="#apps"><span data-pane="en">Explore our apps</span><span data-pane="vi">Khám phá ứng dụng</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn-x glass" href="#contact"><span data-pane="en">Get in touch</span><span data-pane="vi">Liên hệ</span></a>
+          </div>
+          <ul class="trust rise" style="--d:4">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-pane="en">No sign-up</span><span data-pane="vi">Không cần đăng ký</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-pane="en">Data never sold</span><span data-pane="vi">Không bán dữ liệu</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-pane="en">One-time ad removal</span><span data-pane="vi">Tắt quảng cáo một lần</span></li>
+          </ul>
+        </div>
+
+        <div class="stack rise" style="--d:2" aria-hidden="true">
+          <div class="stack-in">
+            <div class="ph b"><div class="scr">
+              <span class="s-cap">Settings</span>
+              <div class="sk m" style="height:12px;background:rgba(255,255,255,.16)"></div>
+              <div class="row"><span class="ico"></span><span class="lines"><i class="sk m"></i><i class="sk s"></i></span><span class="tgl"></span></div>
+              <div class="row"><span class="ico g"></span><span class="lines"><i class="sk l"></i><i class="sk s"></i></span><span class="tgl off"></span></div>
+              <div class="row"><span class="ico"></span><span class="lines"><i class="sk m"></i><i class="sk s"></i></span><span class="tgl"></span></div>
+              <div class="row"><span class="ico"></span><span class="lines"><i class="sk s"></i><i class="sk m"></i></span><span class="tgl off"></span></div>
+              <div class="tabbar"><i></i><i></i><i class="on"></i></div>
+            </div></div>
+
+            <div class="ph c"><div class="scr">
+              <span class="s-cap">Insights</span>
+              <div class="chips"><i class="on"></i><i></i><i></i></div>
+              <div class="chart">
+                <svg viewBox="0 0 180 90" width="100%" height="90">
+                  <defs><linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5cc4a8" stop-opacity=".45"/><stop offset="1" stop-color="#5cc4a8" stop-opacity="0"/></linearGradient></defs>
+                  <path d="M0 70C20 66 30 40 50 46s30 22 50 10 25-40 45-36 25 10 35 4V90H0z" fill="url(#ar)"/>
+                  <path d="M0 70C20 66 30 40 50 46s30 22 50 10 25-40 45-36 25 10 35 4" fill="none" stroke="#9be8cf" stroke-width="2.2"/>
+                  <circle cx="145" cy="20" r="4" fill="#9be8cf"/>
+                </svg>
+              </div>
+              <div class="row"><span class="ico"></span><span class="lines"><i class="sk m"></i><i class="sk s"></i></span></div>
+              <div class="row"><span class="ico g"></span><span class="lines"><i class="sk l"></i><i class="sk s"></i></span></div>
+              <div class="tabbar"><i></i><i class="on"></i><i></i></div>
+            </div></div>
+
+            <div class="ph a"><div class="scr">
+              <span class="s-cap">Longway</span>
+              <span class="s-title"><span data-pane="en">Good morning</span><span data-pane="vi">Chào buổi sáng</span></span>
+              <div class="ring-wrap"><div class="ring"></div><div class="ring-num">86<small><span data-pane="en">Today</span><span data-pane="vi">Hôm nay</span></small></div></div>
+              <div class="tiles">
+                <div class="tile"><div class="bars"><i style="height:40%"></i><i style="height:65%"></i><i style="height:50%"></i><i style="height:80%"></i><i style="height:100%"></i></div><i class="sk m"></i></div>
+                <div class="tile"><span class="tgl"></span><i class="sk l" style="margin-top:auto"></i><i class="sk s"></i></div>
+              </div>
+              <div class="tabbar"><i class="on"></i><i></i><i></i></div>
+            </div></div>
+          </div>
+
+          <div class="float-badge fb1"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <span><span data-pane="en">Private by default</span><span data-pane="vi">Riêng tư mặc định</span><small><span data-pane="en">No account needed</span><span data-pane="vi">Không cần tài khoản</span></small></span></div>
+          <div class="float-badge fb2"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></span>
+            <span><span data-pane="en">Opens instantly</span><span data-pane="vi">Mở tức thì</span><small><span data-pane="en">Light on battery</span><span data-pane="vi">Nhẹ pin</span></small></span></div>
+        </div>
       </div>
+    </section>
+  </div>
+
+  <!-- ───────── TICKER ───────── -->
+  <div class="ticker" aria-hidden="true">
+    <div class="track">
+      <span data-pane="en">Fast to open</span><span data-pane="en">Private by default</span><span data-pane="en">No sign-up</span><span data-pane="en">Fair with ads</span><span data-pane="en">English &amp; Tiếng Việt</span><span data-pane="en">Made for Android</span><span data-pane="en">Built to last</span>
+      <span data-pane="vi">Mở nhanh</span><span data-pane="vi">Riêng tư mặc định</span><span data-pane="vi">Không cần đăng ký</span><span data-pane="vi">Quảng cáo có chừng mực</span><span data-pane="vi">Tiếng Việt &amp; English</span><span data-pane="vi">Dành cho Android</span><span data-pane="vi">Bền bỉ đường dài</span>
+      <span data-pane="en">Fast to open</span><span data-pane="en">Private by default</span><span data-pane="en">No sign-up</span><span data-pane="en">Fair with ads</span><span data-pane="en">English &amp; Tiếng Việt</span><span data-pane="en">Made for Android</span><span data-pane="en">Built to last</span>
+      <span data-pane="vi">Mở nhanh</span><span data-pane="vi">Riêng tư mặc định</span><span data-pane="vi">Không cần đăng ký</span><span data-pane="vi">Quảng cáo có chừng mực</span><span data-pane="vi">Tiếng Việt &amp; English</span><span data-pane="vi">Dành cho Android</span><span data-pane="vi">Bền bỉ đường dài</span>
     </div>
-    <svg class="road" viewBox="0 0 460 420" fill="none" aria-hidden="true">
-      <defs>
-        <linearGradient id="rg" x1="0" y1="1" x2="1" y2="0">
-          <stop offset="0" stop-color="var(--accent)" stop-opacity=".15"/>
-          <stop offset="1" stop-color="var(--accent)"/>
-        </linearGradient>
-      </defs>
-      <g stroke="var(--line)" stroke-width="1">
-        <path d="M30 60h400M30 140h400M30 220h400M30 300h400M30 380h400"/>
-      </g>
-      <path class="path" d="M40 390c90 0 70-120 160-120s70-110 150-110 30-110 80-110" stroke="url(#rg)" stroke-width="10" stroke-linecap="round"/>
-      <circle class="dot" cx="430" cy="50" r="16" fill="var(--accent)"/>
-      <circle class="dot" cx="430" cy="50" r="30" stroke="var(--accent)" stroke-opacity=".35" stroke-width="2"/>
-      <circle cx="40" cy="390" r="7" fill="var(--ink-3)"/>
-    </svg>
-  </section>
+  </div>
 
-  <hr class="rule">
-
-  <!-- Apps -->
+  <!-- ───────── APPS ───────── -->
   <section class="sec" id="apps">
-    <div class="sec-head reveal">
-      <h2><span data-pane="en">Our apps</span><span data-pane="vi">Ứng dụng của chúng tôi</span></h2>
-      <p><span data-pane="en">Each app starts with one everyday problem and solves it without clutter.</span><span data-pane="vi">Mỗi ứng dụng bắt đầu từ một nhu cầu hằng ngày và giải quyết nó thật gọn gàng.</span></p>
+    <div class="sec-head">
+      <div class="reveal">
+        <p class="kicker"><span data-pane="en">Our apps</span><span data-pane="vi">Ứng dụng</span></p>
+        <h2><span data-pane="en">Built for <em>everyday</em> moments.</span><span data-pane="vi">Dành cho <em>từng ngày</em> của bạn.</span></h2>
+      </div>
+      <p class="reveal" style="--d:1"><span data-pane="en">Each app starts with one real, everyday problem and solves it without clutter, sign-ups or surprises.</span><span data-pane="vi">Mỗi ứng dụng bắt đầu từ một nhu cầu thật trong đời sống và giải quyết nó gọn gàng: không rườm rà, không bắt đăng ký, không bất ngờ.</span></p>
     </div>
 
     <article class="app-card reveal">
@@ -198,110 +481,165 @@
         <span class="chip"><span data-pane="en">Coming soon to Google Play</span><span data-pane="vi">Sắp có trên Google Play</span></span>
         <div class="app-top">
           <svg class="app-icon" viewBox="0 0 64 64" aria-hidden="true">
-            <rect width="64" height="64" rx="16" fill="#0f2a24"/>
-            <path d="M15 45c8 0 9-10 18-10s10-12 18-12" stroke="#5cc4a8" stroke-width="5" fill="none" stroke-linecap="round"/>
-            <circle cx="51" cy="23" r="5" fill="#e9f7f2"/>
+            <defs><linearGradient id="ig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f5a4b"/><stop offset="1" stop-color="#0c231e"/></linearGradient></defs>
+            <rect width="64" height="64" rx="18" fill="url(#ig)"/>
+            <path d="M14 46c8 0 9-10 18-10s10-12 18-12" stroke="#5cc4a8" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <circle cx="50" cy="24" r="5.5" fill="#e9f7f2"/>
           </svg>
           <h3><span data-pane="en">Our first apps</span><span data-pane="vi">Những ứng dụng đầu tiên</span></h3>
         </div>
-        <p><span data-pane="en">We are polishing our first releases now. Every one ships with the same promises: fast, private and fair with ads.</span><span data-pane="vi">Chúng tôi đang hoàn thiện những phiên bản đầu tiên. Ứng dụng nào cũng giữ cùng một cam kết: nhanh, riêng tư và quảng cáo có chừng mực.</span></p>
+        <p><span data-pane="en">We are polishing our first releases right now. Every one ships with the same promises: fast, private and fair with ads.</span><span data-pane="vi">Chúng tôi đang hoàn thiện những phiên bản đầu tiên. Ứng dụng nào cũng giữ cùng một cam kết: nhanh, riêng tư và quảng cáo có chừng mực.</span></p>
         <ul class="feat">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg>
+          <li><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></span>
             <span data-pane="en"><b>Lightweight</b>: small downloads that open in a blink.</span><span data-pane="vi"><b>Gọn nhẹ</b>: dung lượng nhỏ, mở là dùng ngay.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/></svg>
+          <li><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/></svg></span>
             <span data-pane="en"><b>Private</b>: no sign-up, and your data is never sold.</span><span data-pane="vi"><b>Riêng tư</b>: không cần đăng ký, không bao giờ bán dữ liệu.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>
+          <li><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg></span>
             <span data-pane="en"><b>Ad-free option</b>: one small purchase, no subscription.</span><span data-pane="vi"><b>Tắt quảng cáo</b>: mua một lần, không thuê bao.</span></li>
         </ul>
       </div>
       <div class="app-visual" aria-hidden="true">
-        <div class="phone">
-          <svg width="150" height="150" viewBox="0 0 150 150">
-            <g fill="#161c1a" stroke="#2b3532" stroke-width="1.5">
-              <rect x="8" y="8" width="60" height="60" rx="16"/><rect x="82" y="8" width="60" height="60" rx="16"/>
-              <rect x="8" y="82" width="60" height="60" rx="16"/><rect x="82" y="82" width="60" height="60" rx="16" stroke-dasharray="4 5"/>
-            </g>
-            <path d="M22 50c6 0 7-8 14-8s7-10 14-10" stroke="#5cc4a8" stroke-width="4" fill="none" stroke-linecap="round"/>
-            <circle cx="50" cy="32" r="4" fill="#e9f7f2"/>
-            <g class="bubble"><circle cx="112" cy="38" r="12" fill="#5cc4a8"/><circle cx="108" cy="34" r="4" fill="#e9f7f2" opacity=".7"/></g>
-            <path d="M24 112h28M24 102h20M24 122h14" stroke="#2b3532" stroke-width="4" stroke-linecap="round"/>
-            <path d="M112 104v16M104 112h16" stroke="#5cc4a8" stroke-width="3" stroke-linecap="round" opacity=".8"/>
-          </svg>
-          <div class="deg">Longway<small>Apps</small></div>
-          <div class="tabs"><i class="on"></i><i></i><i></i></div>
+        <div class="icons">
+          <span class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="#9be8cf" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg></span>
+          <span class="ai hero-ic"><svg viewBox="0 0 64 64" fill="none"><path d="M12 46c9 0 10-11 20-11s11-13 20-13" stroke="#5cc4a8" stroke-width="5.5" stroke-linecap="round"/><circle cx="52" cy="22" r="6" fill="#e9f7f2"/></svg></span>
+          <span class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="#e6c27a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18V9M10 18V5M16 18v-6M22 18H2"/></svg></span>
+          <span class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="#9be8cf" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span>
+          <span class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="#9be8cf" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></span>
+          <span class="ai ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 6v12M6 12h12"/></svg></span>
         </div>
+        <span class="visual-cap"><span data-pane="en">More on the way</span><span data-pane="vi">Còn nhiều nữa</span></span>
       </div>
     </article>
-    <p class="more"><span data-pane="en">More apps on the way</span><span data-pane="vi">Còn nhiều ứng dụng sắp ra mắt</span></p>
   </section>
 
-  <hr class="rule">
-
-  <!-- Principles -->
-  <section class="sec" id="principles">
-    <div class="sec-head reveal">
-      <h2><span data-pane="en">What every app promises</span><span data-pane="vi">Điều mọi ứng dụng đều cam kết</span></h2>
-      <p><span data-pane="en">Four rules we hold ourselves to, in every release.</span><span data-pane="vi">Bốn nguyên tắc chúng tôi giữ trong mọi phiên bản.</span></p>
+  <!-- ───────── PRINCIPLES ───────── -->
+  <section class="sec" id="principles" style="padding-top:24px">
+    <div class="sec-head">
+      <div class="reveal">
+        <p class="kicker"><span data-pane="en">Principles</span><span data-pane="vi">Nguyên tắc</span></p>
+        <h2><span data-pane="en">What every app <em>promises.</em></span><span data-pane="vi">Điều mọi ứng dụng <em>cam kết.</em></span></h2>
+      </div>
+      <p class="reveal" style="--d:1"><span data-pane="en">Four rules we hold ourselves to, in every single release. No exceptions, no fine print.</span><span data-pane="vi">Bốn nguyên tắc chúng tôi giữ trong mọi phiên bản. Không ngoại lệ, không điều khoản ẩn.</span></p>
     </div>
     <div class="principles">
-      <div class="card reveal"><span class="num">01</span>
+      <div class="pr reveal" style="--d:0"><div class="pr-top"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".6" fill="currentColor"/></svg></span><span class="num">01</span></div>
         <h3><span data-pane="en">One job, done well</span><span data-pane="vi">Một việc, làm thật tốt</span></h3>
         <p><span data-pane="en">No bloat, no feature soup. Open it, use it, done.</span><span data-pane="vi">Không rườm rà, không nhồi tính năng. Mở ra, dùng, xong.</span></p></div>
-      <div class="card reveal"><span class="num">02</span>
+      <div class="pr reveal" style="--d:1"><div class="pr-top"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><span class="num">02</span></div>
         <h3><span data-pane="en">Private by default</span><span data-pane="vi">Riêng tư mặc định</span></h3>
         <p><span data-pane="en">No accounts. We never sell your data, and we collect only what an app truly needs.</span><span data-pane="vi">Không cần tài khoản. Không bán dữ liệu, chỉ dùng đúng những gì ứng dụng thật sự cần.</span></p></div>
-      <div class="card reveal"><span class="num">03</span>
+      <div class="pr reveal" style="--d:2"><div class="pr-top"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></span><span class="num">03</span></div>
         <h3><span data-pane="en">Light and fast</span><span data-pane="vi">Nhẹ và nhanh</span></h3>
         <p><span data-pane="en">Small downloads, quick launch and kind to your battery, even on older phones.</span><span data-pane="vi">Dung lượng nhỏ, mở nhanh và tiết kiệm pin, kể cả trên máy cũ.</span></p></div>
-      <div class="card reveal"><span class="num">04</span>
+      <div class="pr reveal" style="--d:3"><div class="pr-top"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 7h18M6 7l-3 7a3 3 0 0 0 6 0zM18 7l-3 7a3 3 0 0 0 6 0z"/></svg></span><span class="num">04</span></div>
         <h3><span data-pane="en">Fair with ads</span><span data-pane="vi">Quảng cáo có chừng mực</span></h3>
         <p><span data-pane="en">Ads keep the apps free, never get in your way, and one small purchase removes them for good.</span><span data-pane="vi">Quảng cáo giúp app miễn phí, không bao giờ cản trở bạn, và một lần mua nhỏ là tắt vĩnh viễn.</span></p></div>
     </div>
   </section>
 
-  <hr class="rule">
+  <!-- ───────── PROCESS ───────── -->
+  <section class="sec" id="process" style="padding-top:24px">
+    <div class="sec-head">
+      <div class="reveal">
+        <p class="kicker"><span data-pane="en">Process</span><span data-pane="vi">Quy trình</span></p>
+        <h2><span data-pane="en">How an app <em>takes shape.</em></span><span data-pane="vi">Một ứng dụng <em>ra đời</em> thế nào.</span></h2>
+      </div>
+      <p class="reveal" style="--d:1"><span data-pane="en">Slow where it matters, quick where it counts. Every release goes through the same four steps.</span><span data-pane="vi">Chậm ở chỗ cần kỹ, nhanh ở chỗ cần gọn. Mọi phiên bản đều đi qua bốn bước giống nhau.</span></p>
+    </div>
+    <div class="steps">
+      <div class="step reveal" style="--d:0"><span class="dot">1</span>
+        <h3><span data-pane="en">Find a real need</span><span data-pane="vi">Tìm nhu cầu thật</span></h3>
+        <p><span data-pane="en">We start from small, everyday frustrations that deserve a better tool.</span><span data-pane="vi">Bắt đầu từ những phiền toái nhỏ hằng ngày xứng đáng có một công cụ tốt hơn.</span></p></div>
+      <div class="step reveal" style="--d:1"><span class="dot">2</span>
+        <h3><span data-pane="en">Design it simple</span><span data-pane="vi">Thiết kế thật đơn giản</span></h3>
+        <p><span data-pane="en">One clear screen beats ten clever ones. We cut until only the essentials remain.</span><span data-pane="vi">Một màn hình rõ ràng hơn mười màn hình rối rắm. Cắt gọt đến khi chỉ còn điều cốt lõi.</span></p></div>
+      <div class="step reveal" style="--d:2"><span class="dot">3</span>
+        <h3><span data-pane="en">Test on real phones</span><span data-pane="vi">Thử trên máy thật</span></h3>
+        <p><span data-pane="en">Old and new, big and small, light and dark mode, English and Vietnamese.</span><span data-pane="vi">Máy cũ lẫn mới, to lẫn nhỏ, sáng lẫn tối, tiếng Việt lẫn tiếng Anh.</span></p></div>
+      <div class="step reveal" style="--d:3"><span class="dot">4</span>
+        <h3><span data-pane="en">Ship and keep improving</span><span data-pane="vi">Phát hành và cải tiến</span></h3>
+        <p><span data-pane="en">Your feedback shapes every update. We read every message we receive.</span><span data-pane="vi">Góp ý của bạn định hình mỗi bản cập nhật. Chúng tôi đọc mọi tin nhắn nhận được.</span></p></div>
+    </div>
+  </section>
 
-  <!-- Policies -->
-  <section class="sec" id="legal">
-    <div class="sec-head reveal">
-      <h2><span data-pane="en">Policies in plain words</span><span data-pane="vi">Chính sách dễ hiểu</span></h2>
-      <p><span data-pane="en">They apply to every Longway app, in English and Vietnamese.</span><span data-pane="vi">Áp dụng cho mọi ứng dụng của Longway, bằng tiếng Anh và tiếng Việt.</span></p>
+  <!-- ───────── POLICIES ───────── -->
+  <section class="sec" id="legal" style="padding-top:24px">
+    <div class="sec-head">
+      <div class="reveal">
+        <p class="kicker"><span data-pane="en">Policies</span><span data-pane="vi">Chính sách</span></p>
+        <h2><span data-pane="en">Policies in <em>plain words.</em></span><span data-pane="vi">Chính sách <em>dễ hiểu.</em></span></h2>
+      </div>
+      <p class="reveal" style="--d:1"><span data-pane="en">They apply to every Longway app, written in English and Vietnamese without legal fog.</span><span data-pane="vi">Áp dụng cho mọi ứng dụng của Longway, viết bằng tiếng Việt và tiếng Anh, rõ ràng, không vòng vo.</span></p>
     </div>
     <div class="docs">
-      <a class="doc reveal" href="privacy-policy.html">
+      <a class="doc reveal" style="--d:0" href="privacy-policy.html">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z"/><path d="m9 12 2 2 4-4"/></svg></span>
         <span><span class="t"><span data-pane="en">Privacy Policy</span><span data-pane="vi">Chính sách quyền riêng tư</span></span>
-        <span class="d"><span data-pane="en">What data is handled, and your choices</span><span data-pane="vi">Dữ liệu nào được xử lý và lựa chọn của bạn</span></span></span>
-        <span class="arrow">→</span>
+        <span class="d"><span data-pane="en">What data is handled, why, and the choices you have.</span><span data-pane="vi">Dữ liệu nào được xử lý, vì sao, và lựa chọn của bạn.</span></span>
+        <span class="langs"><i>EN</i><i>VI</i></span></span>
+        <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
-      <a class="doc reveal" href="terms.html">
+      <a class="doc reveal" style="--d:1" href="terms.html">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span>
         <span><span class="t"><span data-pane="en">Terms of Service</span><span data-pane="vi">Điều khoản sử dụng</span></span>
-        <span class="d"><span data-pane="en">Purchases, subscriptions and refunds</span><span data-pane="vi">Mua hàng, gói đăng ký và hoàn tiền</span></span></span>
-        <span class="arrow">→</span>
+        <span class="d"><span data-pane="en">Purchases, subscriptions, refunds and fair use.</span><span data-pane="vi">Mua hàng, gói đăng ký, hoàn tiền và sử dụng hợp lý.</span></span>
+        <span class="langs"><i>EN</i><i>VI</i></span></span>
+        <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
     </div>
   </section>
 
-  <!-- Contact -->
-  <section class="sec" id="contact">
-    <div class="contact-big reveal">
-      <h2><span data-pane="en">Questions or ideas?</span><span data-pane="vi">Có câu hỏi hay ý tưởng?</span></h2>
-      <p><span data-pane="en">Bug reports, feature requests and privacy questions all land in the same inbox. We read every message.</span><span data-pane="vi">Báo lỗi, góp ý tính năng hay câu hỏi về quyền riêng tư đều về cùng một hộp thư. Chúng tôi đọc mọi email.</span></p>
-      <a class="btn" href="mailto:longwayapps.dev@gmail.com">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-        longwayapps.dev@gmail.com
-      </a>
+  <!-- ───────── CONTACT ───────── -->
+  <section class="sec" id="contact" style="padding-top:24px">
+    <div class="cta-band reveal">
+      <div class="glow"></div>
+      <p class="kicker" style="color:var(--mint);justify-content:center"><span data-pane="en">Contact</span><span data-pane="vi">Liên hệ</span></p>
+      <h2><span data-pane="en">Questions or <em>ideas?</em></span><span data-pane="vi">Có câu hỏi hay <em>ý tưởng?</em></span></h2>
+      <p><span data-pane="en">Bug reports, feature requests and privacy questions all land in the same inbox. A real person reads every message.</span><span data-pane="vi">Báo lỗi, góp ý tính năng hay câu hỏi về quyền riêng tư đều về cùng một hộp thư. Mọi email đều được chính chúng tôi đọc.</span></p>
+      <div class="cta">
+        <a class="btn-x primary" href="mailto:longwayapps.dev@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          longwayapps.dev@gmail.com
+        </a>
+        <button class="btn-x glass" type="button" id="copy" style="cursor:pointer;border-style:solid">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+          <span data-pane="en">Copy email</span><span data-pane="vi">Sao chép email</span>
+        </button>
+      </div>
+      <span class="copy-note" id="copy-note" role="status" aria-live="polite"></span>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="foot">
+<footer class="site-foot">
+  <div class="foot-in">
+    <div class="foot-brand">
+      <a class="brand" href="./">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--accent)"/><path d="M8 23c3.5 0 4-4.5 8-4.5s4.5-5.5 8-5.5" stroke="var(--bg)" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="24" cy="13" r="2.6" fill="var(--bg)"/></svg>
+        Longway Apps
+      </a>
+      <p><span data-pane="en">Small, focused Android apps, built to go the long way.</span><span data-pane="vi">Ứng dụng Android nhỏ gọn, bền bỉ đi đường dài.</span></p>
+    </div>
+    <div class="foot-col">
+      <h4><span data-pane="en">Studio</span><span data-pane="vi">Studio</span></h4>
+      <a href="#apps"><span data-pane="en">Apps</span><span data-pane="vi">Ứng dụng</span></a>
+      <a href="#principles"><span data-pane="en">Principles</span><span data-pane="vi">Nguyên tắc</span></a>
+      <a href="#process"><span data-pane="en">Process</span><span data-pane="vi">Quy trình</span></a>
+    </div>
+    <div class="foot-col">
+      <h4><span data-pane="en">Legal</span><span data-pane="vi">Pháp lý</span></h4>
+      <a href="privacy-policy.html"><span data-pane="en">Privacy Policy</span><span data-pane="vi">Quyền riêng tư</span></a>
+      <a href="terms.html"><span data-pane="en">Terms of Service</span><span data-pane="vi">Điều khoản sử dụng</span></a>
+    </div>
+    <div class="foot-col">
+      <h4><span data-pane="en">Contact</span><span data-pane="vi">Liên hệ</span></h4>
+      <a href="mailto:longwayapps.dev@gmail.com">Email</a>
+      <a href="#top"><span data-pane="en">Back to top ↑</span><span data-pane="vi">Lên đầu trang ↑</span></a>
+    </div>
+  </div>
+  <div class="foot-bottom">
     <span>© 2026 Longway Apps</span>
-    <a href="privacy-policy.html"><span data-pane="en">Privacy Policy</span><span data-pane="vi">Chính sách quyền riêng tư</span></a>
-    <a href="terms.html"><span data-pane="en">Terms of Service</span><span data-pane="vi">Điều khoản sử dụng</span></a>
-    <a href="mailto:longwayapps.dev@gmail.com">longwayapps.dev@gmail.com</a>
+    <span><span data-pane="en">Made with care, one small tool at a time.</span><span data-pane="vi">Làm bằng tâm huyết, từng công cụ nhỏ một.</span></span>
   </div>
 </footer>
 
@@ -309,13 +647,36 @@
 <script>
   (function () {
     var els = document.querySelectorAll('.reveal');
-    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    els.forEach(function (e) { io.observe(e); });
-    // Safety net: never leave content hidden if the observer is slow or unsupported.
-    setTimeout(function () { els.forEach(function (e) { e.classList.add('in'); }); }, 1200);
+    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); }
+    else {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px -8% 0px' });
+      els.forEach(function (e) { io.observe(e); });
+      // Safety net: never leave content hidden if the observer is slow.
+      setTimeout(function () { els.forEach(function (e) { e.classList.add('in'); }); }, 1600);
+    }
+
+    // Spotlight + gentle 3D tilt on the hero (mouse only).
+    var hero = document.querySelector('.hero'), stack = document.querySelector('.stack-in');
+    if (hero && window.matchMedia('(pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      hero.addEventListener('pointermove', function (e) {
+        var r = hero.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        hero.style.setProperty('--mx', (x * 100) + '%'); hero.style.setProperty('--my', (y * 100) + '%');
+        if (stack) { stack.style.setProperty('--px', (x - .5) * 2); stack.style.setProperty('--py', (y - .5) * 2); }
+      });
+      hero.addEventListener('pointerleave', function () { if (stack) { stack.style.setProperty('--px', 0); stack.style.setProperty('--py', 0); } });
+    }
+
+    // Copy email
+    var btn = document.getElementById('copy'), note = document.getElementById('copy-note');
+    if (btn) btn.addEventListener('click', function () {
+      var vi = document.documentElement.getAttribute('data-lang') === 'vi';
+      var done = function () { note.textContent = vi ? 'Đã sao chép email ✓' : 'Email copied ✓'; setTimeout(function () { note.textContent = ''; }, 2400); };
+      var fail = function () { note.textContent = 'longwayapps.dev@gmail.com'; };
+      if (navigator.clipboard) navigator.clipboard.writeText('longwayapps.dev@gmail.com').then(done, fail); else fail();
+    });
   })();
 </script>
 </body>
