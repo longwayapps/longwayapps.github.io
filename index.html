@@ -144,7 +144,7 @@
   .sk.s { width: 46%; } .sk.m { width: 68%; } .sk.l { width: 88%; }
   .ring {
     align-self: center; width: 150px; height: 150px; border-radius: 50%; margin: 6px 0 2px;
-    background: conic-gradient(from 210deg, var(--mint-hi), var(--mint) 55%, rgba(255,255,255,.07) 0 100%);
+    background: conic-gradient(from 210deg, var(--mint-hi), var(--mint) calc(var(--p) * 1%), rgba(255,255,255,.07) 0);
     display: grid; place-items: center; position: relative;
     -webkit-mask: radial-gradient(circle, transparent 57px, #000 58px); mask: radial-gradient(circle, transparent 57px, #000 58px);
   }
@@ -260,7 +260,7 @@
 
   /* policies */
   .docs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-  .doc { position: relative; display: flex; gap: 20px; align-items: center; padding: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; text-decoration: none; color: var(--ink); transition: border-color .3s, transform .3s var(--ease), box-shadow .3s; }
+  .doc { position: relative; overflow: hidden; display: flex; gap: 20px; align-items: center; padding: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; text-decoration: none; color: var(--ink); transition: border-color .3s, transform .3s var(--ease), box-shadow .3s; }
   .doc:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 24px 50px -30px rgba(23,107,91,.45); }
   .doc .ic { width: 54px; height: 54px; border-radius: 16px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; flex: none; }
   .doc .ic svg { width: 24px; height: 24px; }
@@ -348,9 +348,148 @@
     .doc { padding: 22px; }
     .foot-in { grid-template-columns: 1fr 1fr; }
   }
+
+  ::selection { background: var(--mint); color: #06231c; }
+  @property --p { syntax: '<number>'; inherits: false; initial-value: 86; }
+  @property --cut { syntax: '<percentage>'; inherits: true; initial-value: 50%; }
+
+  /* progress + header */
+  .progress { position: fixed; top: 0; left: 0; right: 0; height: 2.5px; z-index: 30; transform-origin: 0 50%; transform: scaleX(var(--sp, 0)); background: linear-gradient(90deg, var(--accent), var(--mint-hi)); pointer-events: none; }
+  .bar { transition: box-shadow .35s; }
+  .bar.scrolled { box-shadow: 0 12px 30px -22px rgba(0,0,0,.45); }
+  .nav a.on { color: var(--ink); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+
+  /* phone status bar */
+  .clk { position: absolute; top: 15px; left: 24px; font: 600 11.5px/1 var(--sans); color: var(--on-night); font-feature-settings: "tnum"; z-index: 2; }
+  .bat { position: absolute; top: 15px; right: 22px; width: 22px; height: 10px; border-radius: 3px; border: 1.2px solid rgba(238,243,241,.7); z-index: 2; }
+  .bat::before { content: ""; position: absolute; inset: 1.5px; right: 5px; border-radius: 1px; background: var(--on-night); }
+  .bat::after { content: ""; position: absolute; right: -3.5px; top: 2.5px; width: 2px; height: 3.5px; border-radius: 1px; background: rgba(238,243,241,.7); }
+
+  /* headline word reveal */
+  .hero h1 .w { display: inline-block; }
+  .hero h1 em.split { background: none; }
+  .hero h1 em.split .w { background: linear-gradient(100deg, var(--mint-hi) 0%, var(--mint) 60%, #c9e9a8 130%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; margin-right: -.06em; }
+
+  /* bento */
+  .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+  .bt { position: relative; overflow: hidden; border-radius: 28px; background: var(--surface); border: 1px solid var(--line); padding: 32px 32px 0; display: flex; flex-direction: column; min-height: 380px; }
+  .bt.w3 { grid-column: span 3; } .bt.w2 { grid-column: span 2; }
+  .bt .tag { font: 600 12px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
+  .bt h3 { font: 400 26px/1.15 var(--serif); margin: 0 0 10px; letter-spacing: -.015em; }
+  .bt p { margin: 0; color: var(--ink-2); font-size: 15.5px; line-height: 1.6; max-width: 42ch; }
+  .bt .vis { flex: 1; display: grid; place-items: center; padding: 28px 0 32px; }
+  .bt.dark { background: radial-gradient(120% 100% at 85% 0%, #18402f 0%, var(--night-2) 50%, var(--night) 100%); border-color: rgba(255,255,255,.06); color: var(--on-night); }
+  .bt.dark .tag { color: var(--mint); } .bt.dark p { color: var(--on-night-2); }
+  .bt.dark::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1px); background-size: 20px 20px; -webkit-mask-image: linear-gradient(180deg, transparent 30%, #000); mask-image: linear-gradient(180deg, transparent 30%, #000); pointer-events: none; }
+  .bt.dark > * { position: relative; }
+  :root { --skc: rgba(0,0,0,.08); }
+  @media (prefers-color-scheme: dark) { :root { --skc: rgba(255,255,255,.1); } }
+  .skx { display: block; height: 8px; border-radius: 6px; background: var(--skc); }
+
+  /* language demo */
+  .lang-demo { width: 100%; max-width: 380px; border-radius: 22px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.09); padding: 22px 24px 24px; display: grid; gap: 18px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.7); backdrop-filter: blur(6px); }
+  .lsw { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; width: 112px; padding: 4px; border-radius: 999px; background: rgba(255,255,255,.07); }
+  .lsw i { position: relative; z-index: 1; text-align: center; font: 600 12px/1 var(--sans); font-style: normal; letter-spacing: .06em; padding: 8px 0; color: var(--on-night-2); transition: color .45s; }
+  .lsw b { position: absolute; top: 4px; bottom: 4px; left: 4px; width: 52px; border-radius: 999px; background: var(--mint); box-shadow: 0 0 18px rgba(92,196,168,.5); transition: transform .55s var(--ease); }
+  .lang-demo .lsw i:first-of-type, .lang-demo.vi .lsw i:last-of-type { color: #06231c; }
+  .lang-demo.vi .lsw i:first-of-type { color: var(--on-night-2); }
+  .lang-demo.vi .lsw b { transform: translateX(52px); }
+  .lword { position: relative; height: 44px; font: 400 34px/1.25 var(--serif); letter-spacing: -.015em; color: var(--on-night); }
+  .lword span { position: absolute; left: 0; top: 0; white-space: nowrap; transition: opacity .5s, transform .6s var(--ease), filter .5s; }
+  .lword span.out { opacity: 0; transform: translateY(12px); filter: blur(8px); }
+  .lrows { display: grid; gap: 9px; } .lrows .sk { display: block; }
+
+  /* light / dark compare */
+  .cmp { position: relative; width: 100%; max-width: 440px; height: 240px; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); user-select: none; -webkit-user-select: none; box-shadow: 0 30px 60px -36px rgba(0,0,0,.45); touch-action: pan-y; }
+  .mui { position: absolute; inset: 0; padding: 22px; display: grid; gap: 14px; align-content: start; }
+  .mui.light { background: #f7f6f2; --m-sk: rgba(0,0,0,.09); --m-card: #fff; --m-line: #e7e3da; --m-ink: #1c1f1e; }
+  .mui.dark { background: #0f1715; --m-sk: rgba(255,255,255,.11); --m-card: rgba(255,255,255,.05); --m-line: rgba(255,255,255,.07); --m-ink: #eef3f1; clip-path: inset(0 0 0 var(--cut)); }
+  .mui .mh { display: flex; gap: 12px; align-items: center; }
+  .mui .av { width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(150deg, #5cc4a8, #1f7a66); flex: none; }
+  .mui .mh span { flex: 1; display: grid; gap: 8px; }
+  .mui .ms { display: block; height: 8px; border-radius: 6px; background: var(--m-sk); }
+  .mui .mt { font: 500 17px/1 var(--serif); color: var(--m-ink); }
+  .mui .mcard { border-radius: 16px; padding: 14px 14px 12px; display: flex; align-items: flex-end; gap: 7px; height: 82px; background: var(--m-card); border: 1px solid var(--m-line); }
+  .mui .mcard i { flex: 1; border-radius: 5px; background: rgba(92,196,168,.45); }
+  .mui .mcard i:nth-child(4) { background: #5cc4a8; }
+  .mui .mrow { display: flex; align-items: center; gap: 12px; }
+  .mui .mrow .ms { flex: 1; }
+  .mui.light .tgl.off { background: #dcd8cf; } .mui.light .tgl.off::after { background: #fff; }
+  .handle { position: absolute; top: 0; bottom: 0; left: var(--cut); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.08); pointer-events: none; }
+  .handle span { position: absolute; top: 50%; left: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; background: #fff; box-shadow: 0 8px 20px rgba(0,0,0,.28); display: grid; place-items: center; color: #1c1f1e; }
+  .handle svg { width: 20px; height: 20px; }
+  .cmp input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+  .cmp-labels { position: absolute; bottom: 12px; left: 14px; right: 14px; display: flex; justify-content: space-between; pointer-events: none; }
+  .cmp-labels i { font: 600 10.5px/1 var(--sans); font-style: normal; letter-spacing: .1em; text-transform: uppercase; padding: 6px 9px; border-radius: 999px; }
+  .cmp-labels i:first-child { background: rgba(0,0,0,.06); color: #4a524f; } .cmp-labels i:last-child { background: rgba(255,255,255,.1); color: #cfe0da; }
+
+  /* ads demo */
+  .ads-demo { width: 100%; max-width: 280px; display: grid; gap: 14px; justify-items: center; }
+  .ad-scr { position: relative; width: 100%; height: 200px; border-radius: 22px; overflow: hidden; background: var(--bg); border: 1px solid var(--line); padding: 18px 16px; display: grid; gap: 10px; align-content: start; }
+  .ad-scr .hero-blk { height: 64px; border-radius: 14px; background: linear-gradient(150deg, color-mix(in srgb, var(--accent) 30%, transparent), color-mix(in srgb, var(--accent) 8%, transparent)); transition: height .6s var(--ease); }
+  .ads-demo.noads .hero-blk { height: 100px; }
+  .ad-banner { position: absolute; left: 10px; right: 10px; bottom: 10px; height: 44px; border-radius: 12px; background: var(--surface); border: 1px dashed color-mix(in srgb, var(--ink-3) 60%, transparent); display: flex; align-items: center; gap: 10px; padding: 0 12px; transition: transform .6s var(--ease), opacity .45s; }
+  .ad-banner b { font: 700 10px/1 var(--sans); letter-spacing: .08em; padding: 4px 6px; border-radius: 5px; background: #e6c27a; color: #3b2c0b; }
+  .ad-banner .skx { flex: 1; }
+  .ads-demo.noads .ad-banner { transform: translateY(140%); opacity: 0; }
+  .ad-btn { display: inline-flex; align-items: center; gap: 10px; font: 600 14.5px/1 var(--sans); color: var(--ink); background: var(--surface); border: 1px solid var(--line); padding: 9px 16px 9px 10px; border-radius: 999px; cursor: pointer; transition: border-color .25s, transform .25s var(--ease); }
+  .ad-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .ad-btn .tgl { transition: background .3s; } .ad-btn .tgl::after { transition: all .35s var(--ease); }
+  .ads-demo .tgl.off { background: var(--line); } .ads-demo .tgl.off::after { background: var(--surface); box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+  .ad-hint { font-size: 12.5px; color: var(--ink-3); }
+
+  /* speed */
+  .speed { position: relative; width: 150px; height: 150px; display: grid; place-items: center; }
+  .speed .r { position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid rgba(92,196,168,.55); animation: ripple 3s cubic-bezier(.2,.6,.3,1) infinite; }
+  .speed .r2 { animation-delay: 1s; } .speed .r3 { animation-delay: 2s; }
+  @keyframes ripple { from { transform: scale(.45); opacity: .9; } to { transform: scale(1.35); opacity: 0; } }
+  .speed .core { width: 72px; height: 72px; border-radius: 22px; display: grid; place-items: center; background: linear-gradient(160deg, #74d6bb, #2a8a74); color: #06231c; box-shadow: 0 0 40px rgba(92,196,168,.55), inset 0 1px 0 rgba(255,255,255,.5); }
+  .speed .core svg { width: 34px; height: 34px; }
+  .sbar { width: 78%; height: 6px; border-radius: 6px; background: rgba(255,255,255,.08); overflow: hidden; margin-top: 30px; }
+  .sbar i { display: block; height: 100%; width: 0; border-radius: 6px; background: linear-gradient(90deg, var(--mint), var(--mint-hi)); animation: load 3s var(--ease) infinite; }
+  @keyframes load { 0% { width: 0; } 30%, 85% { width: 100%; opacity: 1; } 100% { width: 100%; opacity: 0; } }
+  .speed-wrap { display: grid; justify-items: center; width: 100%; }
+
+  /* privacy */
+  .nope { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 260px; }
+  .shield { width: 64px; height: 64px; border-radius: 20px; display: grid; place-items: center; margin: 0 auto 22px; color: #fff; background: linear-gradient(150deg, #2a8a74, #145c4e); box-shadow: 0 14px 30px -12px rgba(23,107,91,.8), inset 0 1px 0 rgba(255,255,255,.25); }
+  .shield svg { width: 30px; height: 30px; }
+  .chipx { position: relative; padding: 9px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); font: 600 14px/1 var(--sans); color: var(--ink-3); }
+  .chipx::after { content: ""; position: absolute; left: 9px; right: 9px; top: 50%; height: 2px; margin-top: -1px; border-radius: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .7s var(--ease); transition-delay: calc(var(--d, 0) * 160ms + 400ms); }
+  .bt.in .chipx::after, html:not(.js) .chipx::after { transform: scaleX(1); }
+
+  /* tilt + glare */
+  .tilt { transform-style: preserve-3d; will-change: transform; }
+  .gl { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .35s; background: radial-gradient(320px circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,.55), transparent 60%); mix-blend-mode: soft-light; z-index: 2; }
+  .tilt:hover .gl { opacity: 1; }
+  @media (prefers-color-scheme: dark) { .gl { background: radial-gradient(320px circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,.10), transparent 60%); mix-blend-mode: normal; } }
+
+  /* mega wordmark */
+  .mega { display: block; overflow: hidden; text-align: center; white-space: nowrap; font: 400 clamp(90px, 22vw, 330px)/.82 var(--serif); letter-spacing: -.055em; font-variation-settings: "opsz" 144; padding: .04em 0 0; margin: 0 0 -.12em; user-select: none;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 42%, transparent) 10%, color-mix(in srgb, var(--accent) 10%, transparent) 75%, transparent 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .mega em { font-style: italic; font-weight: 300; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html.js .hero h1.split { animation: none; opacity: 1; transform: none; }
+    html.js .hero h1 .w { opacity: 0; filter: blur(12px); transform: translateY(.35em); animation: wordIn 1.1s var(--ease) forwards; animation-delay: calc(var(--i) * 70ms + 120ms); }
+    @keyframes wordIn { to { opacity: 1; filter: blur(0); transform: none; } }
+    .ring { animation: ringfill 2.4s .7s var(--ease) both; }
+    @keyframes ringfill { from { --p: 0; } }
+    .bt.in .cmp { animation: hint 2.8s .5s var(--ease) 1; }
+    @keyframes hint { 30% { --cut: 26%; } 70% { --cut: 74%; } }
+  }
+  @media (max-width: 1040px) {
+    .bt.w3 { grid-column: span 6; } .bt.w2 { grid-column: span 3; } .bt.w2:last-child { grid-column: span 6; }
+  }
+  @media (max-width: 680px) {
+    .bt.w2, .bt.w2:last-child { grid-column: span 6; }
+    .bt { padding: 26px 22px 0; min-height: 0; }
+    .lword { font-size: 28px; }
+  }
 </style>
 </head>
 <body>
+<div class="progress" aria-hidden="true"></div>
 
 <header class="bar">
   <div class="bar-in">
@@ -361,6 +500,7 @@
     <span class="spacer"></span>
     <nav class="nav" aria-label="Sections">
       <a href="#apps"><span data-pane="en">Apps</span><span data-pane="vi">Ứng dụng</span></a>
+      <a href="#details"><span data-pane="en">Details</span><span data-pane="vi">Chi tiết</span></a>
       <a href="#principles"><span data-pane="en">Principles</span><span data-pane="vi">Nguyên tắc</span></a>
       <a href="#process"><span data-pane="en">Process</span><span data-pane="vi">Quy trình</span></a>
       <a href="#legal"><span data-pane="en">Policies</span><span data-pane="vi">Chính sách</span></a>
@@ -386,7 +526,7 @@
 
       <div class="hero-in">
         <div>
-          <p class="pill rise" style="--d:0"><b><span data-pane="en">New</span><span data-pane="vi">Mới</span></b><span data-pane="en">Independent Android studio</span><span data-pane="vi">Studio ứng dụng Android độc lập</span></p>
+          <p class="pill rise" style="--d:0"><b>Android</b><span data-pane="en">Independent app studio</span><span data-pane="vi">Studio ứng dụng độc lập</span></p>
           <h1 class="rise" style="--d:1">
             <span data-pane="en">Small tools, built to go <em>the long way.</em></span>
             <span data-pane="vi">Công cụ nhỏ, bền bỉ <em>đi đường dài.</em></span>
@@ -436,9 +576,10 @@
             </div></div>
 
             <div class="ph a"><div class="scr">
+              <span class="clk" id="clk">9:41</span><span class="bat"></span>
               <span class="s-cap">Longway</span>
               <span class="s-title"><span data-pane="en">Good morning</span><span data-pane="vi">Chào buổi sáng</span></span>
-              <div class="ring-wrap"><div class="ring"></div><div class="ring-num">86<small><span data-pane="en">Today</span><span data-pane="vi">Hôm nay</span></small></div></div>
+              <div class="ring-wrap"><div class="ring"></div><div class="ring-num"><span id="cnt">86</span><small><span data-pane="en">Today</span><span data-pane="vi">Hôm nay</span></small></div></div>
               <div class="tiles">
                 <div class="tile"><div class="bars"><i style="height:40%"></i><i style="height:65%"></i><i style="height:50%"></i><i style="height:80%"></i><i style="height:100%"></i></div><i class="sk m"></i></div>
                 <div class="tile"><span class="tgl"></span><i class="sk l" style="margin-top:auto"></i><i class="sk s"></i></div>
@@ -510,6 +651,101 @@
         <span class="visual-cap"><span data-pane="en">More on the way</span><span data-pane="vi">Còn nhiều nữa</span></span>
       </div>
     </article>
+  </section>
+
+  <!-- ───────── DETAILS (bento) ───────── -->
+  <section class="sec" id="details" style="padding-top:24px">
+    <div class="sec-head">
+      <div class="reveal">
+        <p class="kicker"><span data-pane="en">Details</span><span data-pane="vi">Chi tiết</span></p>
+        <h2><span data-pane="en">Small details, <em>done right.</em></span><span data-pane="vi">Chi tiết nhỏ, <em>làm thật kỹ.</em></span></h2>
+      </div>
+      <p class="reveal" style="--d:1"><span data-pane="en">The things you only notice when they are missing. Go on, try a few of them.</span><span data-pane="vi">Những điều bạn chỉ nhận ra khi chúng vắng mặt. Cứ thử vài cái xem.</span></p>
+    </div>
+    <div class="bento">
+      <article class="bt w3 dark reveal" style="--d:0">
+        <p class="tag"><span data-pane="en">Bilingual</span><span data-pane="vi">Song ngữ</span></p>
+        <h3><span data-pane="en">Speaks your language</span><span data-pane="vi">Nói ngôn ngữ của bạn</span></h3>
+        <p><span data-pane="en">Every app is written natively in English and Vietnamese, not machine-translated as an afterthought.</span><span data-pane="vi">Mọi ứng dụng đều được viết chuẩn tiếng Việt và tiếng Anh ngay từ đầu, không phải dịch máy cho có.</span></p>
+        <div class="vis" aria-hidden="true">
+          <div class="lang-demo" id="lang-demo">
+            <div class="lsw"><b></b><i>EN</i><i>VI</i></div>
+            <div class="lword"><span>Good morning</span><span class="out"></span></div>
+            <div class="lrows"><i class="sk l"></i><i class="sk m"></i></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="bt w3 reveal" style="--d:1">
+        <p class="tag"><span data-pane="en">Light &amp; dark</span><span data-pane="vi">Sáng &amp; tối</span></p>
+        <h3><span data-pane="en">Easy on the eyes, day or night</span><span data-pane="vi">Dịu mắt, cả ngày lẫn đêm</span></h3>
+        <p><span data-pane="en">Interfaces follow your phone's theme automatically. Drag the handle to compare.</span><span data-pane="vi">Giao diện tự theo chế độ sáng hoặc tối của máy. Kéo thanh giữa để so sánh.</span></p>
+        <div class="vis">
+          <div class="cmp" id="cmp">
+            <div class="mui light" aria-hidden="true">
+              <div class="mh"><i class="av"></i><span><b class="mt">Longway</b><i class="ms" style="width:55%"></i></span><span class="tgl off"></span></div>
+              <div class="mcard"><i style="height:35%"></i><i style="height:60%"></i><i style="height:45%"></i><i style="height:95%"></i><i style="height:70%"></i><i style="height:52%"></i></div>
+              <div class="mrow"><i class="ms"></i><span class="tgl"></span></div>
+            </div>
+            <div class="mui dark" aria-hidden="true">
+              <div class="mh"><i class="av"></i><span><b class="mt">Longway</b><i class="ms" style="width:55%"></i></span><span class="tgl"></span></div>
+              <div class="mcard"><i style="height:35%"></i><i style="height:60%"></i><i style="height:45%"></i><i style="height:95%"></i><i style="height:70%"></i><i style="height:52%"></i></div>
+              <div class="mrow"><i class="ms"></i><span class="tgl"></span></div>
+            </div>
+            <div class="cmp-labels" aria-hidden="true"><i><span data-pane="en">Light</span><span data-pane="vi">Sáng</span></i><i><span data-pane="en">Dark</span><span data-pane="vi">Tối</span></i></div>
+            <div class="handle" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
+            <input type="range" min="0" max="100" value="50" aria-label="Compare light and dark theme">
+          </div>
+        </div>
+      </article>
+
+      <article class="bt w2 reveal" style="--d:0">
+        <p class="tag"><span data-pane="en">Fair ads</span><span data-pane="vi">Quảng cáo</span></p>
+        <h3><span data-pane="en">Ads that know their place</span><span data-pane="vi">Quảng cáo biết điều</span></h3>
+        <p><span data-pane="en">Never covering what you came for. And one tap makes them gone for good.</span><span data-pane="vi">Không bao giờ che thứ bạn cần. Và một lần chạm là tắt vĩnh viễn.</span></p>
+        <div class="vis">
+          <div class="ads-demo" id="ads-demo">
+            <div class="ad-scr" aria-hidden="true">
+              <div class="hero-blk"></div>
+              <span class="skx" style="width:80%"></span><span class="skx" style="width:55%"></span>
+              <div class="ad-banner"><b>AD</b><span class="skx"></span></div>
+            </div>
+            <button class="ad-btn" type="button" aria-pressed="false"><span class="tgl off"></span><span data-pane="en">Remove ads</span><span data-pane="vi">Tắt quảng cáo</span></button>
+            <span class="ad-hint"><span data-pane="en">Go on, tap it</span><span data-pane="vi">Thử chạm xem</span></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="bt w2 dark reveal" style="--d:1">
+        <p class="tag"><span data-pane="en">Speed</span><span data-pane="vi">Tốc độ</span></p>
+        <h3><span data-pane="en">Opens in a blink</span><span data-pane="vi">Mở trong chớp mắt</span></h3>
+        <p><span data-pane="en">Small, efficient builds that start fast and stay light on your battery.</span><span data-pane="vi">Bản cài nhỏ gọn, khởi động nhanh và nhẹ nhàng với pin.</span></p>
+        <div class="vis" aria-hidden="true">
+          <div class="speed-wrap">
+            <div class="speed"><span class="r"></span><span class="r r2"></span><span class="r r3"></span>
+              <span class="core"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></span></div>
+            <div class="sbar"><i></i></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="bt w2 reveal" style="--d:2">
+        <p class="tag"><span data-pane="en">Privacy</span><span data-pane="vi">Riêng tư</span></p>
+        <h3><span data-pane="en">Nothing to sign up for</span><span data-pane="vi">Không có gì phải đăng ký</span></h3>
+        <p><span data-pane="en">No accounts means none of this is ever asked for.</span><span data-pane="vi">Không tài khoản, nên những thứ này không bao giờ bị hỏi.</span></p>
+        <div class="vis" aria-hidden="true">
+          <div>
+            <div class="shield"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+            <div class="nope">
+              <span class="chipx" style="--d:0"><span data-pane="en">Name</span><span data-pane="vi">Họ tên</span></span>
+              <span class="chipx" style="--d:1">Email</span>
+              <span class="chipx" style="--d:2"><span data-pane="en">Phone</span><span data-pane="vi">Số điện thoại</span></span>
+              <span class="chipx" style="--d:3"><span data-pane="en">Password</span><span data-pane="vi">Mật khẩu</span></span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
   </section>
 
   <!-- ───────── PRINCIPLES ───────── -->
@@ -623,6 +859,7 @@
     <div class="foot-col">
       <h4><span data-pane="en">Studio</span><span data-pane="vi">Studio</span></h4>
       <a href="#apps"><span data-pane="en">Apps</span><span data-pane="vi">Ứng dụng</span></a>
+      <a href="#details"><span data-pane="en">Details</span><span data-pane="vi">Chi tiết</span></a>
       <a href="#principles"><span data-pane="en">Principles</span><span data-pane="vi">Nguyên tắc</span></a>
       <a href="#process"><span data-pane="en">Process</span><span data-pane="vi">Quy trình</span></a>
     </div>
@@ -641,6 +878,7 @@
     <span>© 2026 Longway Apps</span>
     <span><span data-pane="en">Made with care, one small tool at a time.</span><span data-pane="vi">Làm bằng tâm huyết, từng công cụ nhỏ một.</span></span>
   </div>
+  <div class="mega" aria-hidden="true">Long<em>way</em></div>
 </footer>
 
 <script src="site.js"></script>
@@ -667,6 +905,107 @@
         if (stack) { stack.style.setProperty('--px', (x - .5) * 2); stack.style.setProperty('--py', (y - .5) * 2); }
       });
       hero.addEventListener('pointerleave', function () { if (stack) { stack.style.setProperty('--px', 0); stack.style.setProperty('--py', 0); } });
+    }
+
+
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var fine = window.matchMedia('(pointer: fine)').matches;
+
+    // Headline: reveal word by word
+    if (!reduce) document.querySelectorAll('.hero h1 [data-pane]').forEach(function (pane) {
+      var i = 0;
+      (function walk(node) {
+        Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+          if (n.nodeType === 3) {
+            var frag = document.createDocumentFragment();
+            n.textContent.split(/(\s+)/).forEach(function (part) {
+              if (!part) return;
+              if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+              var w = document.createElement('span'); w.className = 'w'; w.style.setProperty('--i', i++); w.textContent = part; frag.appendChild(w);
+            });
+            node.replaceChild(frag, n);
+          } else if (n.nodeType === 1) { if (n.tagName === 'EM') n.classList.add('split'); walk(n); }
+        });
+      })(pane);
+      pane.parentNode.classList.add('split');
+    });
+
+    // Live clock in the phone
+    var clk = document.getElementById('clk');
+    function tick() { var d = new Date(); clk.textContent = d.getHours() + ':' + ('0' + d.getMinutes()).slice(-2); }
+    if (clk) { tick(); setInterval(tick, 15000); }
+
+    // Count up the ring number
+    var cnt = document.getElementById('cnt');
+    if (cnt && !reduce) {
+      cnt.textContent = '0';
+      setTimeout(function () {
+        var t0 = performance.now();
+        (function f(t) { var k = Math.min(1, (t - t0) / 2400); cnt.textContent = Math.round(86 * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); })(t0);
+      }, 700);
+    }
+
+    // Scroll progress, header shadow, active nav link
+    var bar = document.querySelector('.bar'), prog = document.querySelector('.progress');
+    function onScroll() {
+      var h = document.documentElement.scrollHeight - innerHeight;
+      prog.style.setProperty('--sp', h > 0 ? Math.min(1, scrollY / h) : 0);
+      bar.classList.toggle('scrolled', scrollY > 8);
+    }
+    addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    if ('IntersectionObserver' in window) {
+      var links = {}; document.querySelectorAll('.nav a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+      var spy = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { for (var k in links) links[k].classList.toggle('on', k === e.target.id); } });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      Object.keys(links).forEach(function (id) { var s = document.getElementById(id); if (s) spy.observe(s); });
+    }
+
+    // Language demo
+    var ld = document.getElementById('lang-demo');
+    if (ld) {
+      var pairs = [['Good morning', 'Chào buổi sáng'], ['Remove ads', 'Tắt quảng cáo'], ['Settings', 'Cài đặt'], ['Privacy', 'Quyền riêng tư'], ['Keep screen on', 'Giữ màn hình sáng']];
+      var pi = 0, vi = false, spans = ld.querySelectorAll('.lword span');
+      setInterval(function () {
+        vi = !vi; if (!vi) pi = (pi + 1) % pairs.length;
+        var cur = ld.querySelector('.lword span:not(.out)'), nxt = cur === spans[0] ? spans[1] : spans[0];
+        nxt.textContent = pairs[pi][vi ? 1 : 0];
+        cur.classList.add('out'); nxt.classList.remove('out');
+        ld.classList.toggle('vi', vi);
+      }, 2200);
+    }
+
+    // Light/dark compare slider
+    var cmp = document.getElementById('cmp');
+    if (cmp) cmp.querySelector('input').addEventListener('input', function (e) { cmp.style.animation = 'none'; cmp.style.setProperty('--cut', e.target.value + '%'); });
+
+    // Remove-ads demo
+    var ad = document.getElementById('ads-demo');
+    if (ad) ad.querySelector('.ad-btn').addEventListener('click', function () {
+      var on = ad.classList.toggle('noads');
+      this.setAttribute('aria-pressed', on);
+      this.querySelector('.tgl').classList.toggle('off', !on);
+    });
+
+    // 3D tilt + glare on cards, magnetic primary buttons (mouse only)
+    if (fine && !reduce) {
+      document.querySelectorAll('.pr, .doc').forEach(function (el) {
+        el.classList.add('tilt');
+        var g = document.createElement('span'); g.className = 'gl'; el.appendChild(g);
+        el.addEventListener('pointermove', function (e) {
+          var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+          el.style.transform = 'perspective(900px) rotateX(' + ((.5 - y) * 7) + 'deg) rotateY(' + ((x - .5) * 7) + 'deg) translateY(-4px)';
+          el.style.setProperty('--gx', x * 100 + '%'); el.style.setProperty('--gy', y * 100 + '%');
+        });
+        el.addEventListener('pointerleave', function () { el.style.transform = ''; });
+      });
+      document.querySelectorAll('.btn-x.primary').forEach(function (b) {
+        b.addEventListener('pointermove', function (e) {
+          var r = b.getBoundingClientRect();
+          b.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * .18) + 'px,' + ((e.clientY - r.top - r.height / 2) * .3) + 'px)';
+        });
+        b.addEventListener('pointerleave', function () { b.style.transform = ''; });
+      });
     }
 
     // Copy email
