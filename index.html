@@ -14,11 +14,11 @@
 <meta property="og:title" content="Longway Apps · Small tools, built to last">
 <meta property="og:description" content="Small, focused Android apps: private by default, light and fast, fair with ads.">
 <meta property="og:url" content="https://longwayapps.github.io/">
-<meta property="og:image" content="https://longwayapps.github.io/og.png">
+<meta property="og:image" content="https://longwayapps.github.io/assets/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/fraunces-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/fraunces-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>
   (function () {
     var p = new URLSearchParams(location.search).get('lang');
@@ -29,7 +29,7 @@
     d.setAttribute('data-lang', l); d.setAttribute('lang', l); d.classList.add('js');
   })();
 </script>
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="assets/css/site.css">
 <style>
   :root {
     --night: #0a1210;
@@ -808,14 +808,14 @@
       <p class="reveal" style="--d:1"><span data-pane="en">They apply to every Longway app, written in English and Vietnamese without legal fog.</span><span data-pane="vi">Áp dụng cho mọi ứng dụng của Longway, viết bằng tiếng Việt và tiếng Anh, rõ ràng, không vòng vo.</span></p>
     </div>
     <div class="docs">
-      <a class="doc reveal" style="--d:0" href="privacy-policy.html">
+      <a class="doc reveal" style="--d:0" href="privacy-policy/">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z"/><path d="m9 12 2 2 4-4"/></svg></span>
         <span><span class="t"><span data-pane="en">Privacy Policy</span><span data-pane="vi">Chính sách quyền riêng tư</span></span>
         <span class="d"><span data-pane="en">What data is handled, why, and the choices you have.</span><span data-pane="vi">Dữ liệu nào được xử lý, vì sao, và lựa chọn của bạn.</span></span>
         <span class="langs"><i>EN</i><i>VI</i></span></span>
         <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
-      <a class="doc reveal" style="--d:1" href="terms.html">
+      <a class="doc reveal" style="--d:1" href="terms/">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span>
         <span><span class="t"><span data-pane="en">Terms of Service</span><span data-pane="vi">Điều khoản sử dụng</span></span>
         <span class="d"><span data-pane="en">Purchases, subscriptions, refunds and fair use.</span><span data-pane="vi">Mua hàng, gói đăng ký, hoàn tiền và sử dụng hợp lý.</span></span>
@@ -865,8 +865,8 @@
     </div>
     <div class="foot-col">
       <h4><span data-pane="en">Legal</span><span data-pane="vi">Pháp lý</span></h4>
-      <a href="privacy-policy.html"><span data-pane="en">Privacy Policy</span><span data-pane="vi">Quyền riêng tư</span></a>
-      <a href="terms.html"><span data-pane="en">Terms of Service</span><span data-pane="vi">Điều khoản sử dụng</span></a>
+      <a href="privacy-policy/"><span data-pane="en">Privacy Policy</span><span data-pane="vi">Quyền riêng tư</span></a>
+      <a href="terms/"><span data-pane="en">Terms of Service</span><span data-pane="vi">Điều khoản sử dụng</span></a>
     </div>
     <div class="foot-col">
       <h4><span data-pane="en">Contact</span><span data-pane="vi">Liên hệ</span></h4>
@@ -881,7 +881,7 @@
   <div class="mega" aria-hidden="true">Long<em>way</em></div>
 </footer>
 
-<script src="site.js"></script>
+<script src="assets/js/site.js"></script>
 <script>
   (function () {
     var els = document.querySelectorAll('.reveal');

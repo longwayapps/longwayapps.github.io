@@ -240,3 +240,10 @@ body.sheet-open .sheet { transform: none; visibility: visible; transition: trans
   article section + section { border: 0; padding-top: 0; }
   article h2 .n { background: none; }
 }
+
+/* Version history */
+article ul.history { list-style: none; padding-left: 0; border-left: 2px solid color-mix(in srgb, var(--accent) 30%, transparent); }
+article ul.history li { position: relative; padding-left: 20px; margin-bottom: 10px; }
+article ul.history li::before { content: ""; position: absolute; left: -6px; top: .55em; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+article ul.history li::marker { content: none; }
+article ul.history b { display: block; font-size: .85em; letter-spacing: .02em; color: var(--accent); }
