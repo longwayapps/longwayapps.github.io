@@ -160,7 +160,7 @@
           <table class="svc">
             <thead><tr><th style="width:34%">Data type</th><th>Handled by</th><th>Purpose</th><th>Shared with</th></tr></thead>
             <tbody>
-              <tr><td>Approximate location (from IP address)</td><td>Google Mobile Ads SDK</td><td>Advertising, fraud prevention</td><td>Google</td></tr>
+              <tr><td>Approximate location (from IP address)</td><td>Google Mobile Ads SDK, Firebase Analytics</td><td>Advertising, fraud prevention, usage statistics by region</td><td>Google</td></tr>
               <tr><td>App activity (screens viewed, features used)</td><td>Firebase Analytics</td><td>Understanding how the App is used and improving it</td><td>Google</td></tr>
               <tr><td>Crash logs and diagnostics</td><td>Firebase Crashlytics</td><td>Finding and fixing crashes</td><td>Google</td></tr>
               <tr><td>Diagnostics (ad SDK crash and performance data)</td><td>Google Mobile Ads SDK</td><td>Diagnosing ad problems</td><td>Google</td></tr>
@@ -356,11 +356,11 @@
 
         <h3 id="app-scoreline">Scoreline</h3>
         <ul>
-          <li><strong>Scores and news</strong>: match data, standings and news are loaded from third-party sports data providers. These requests carry only what is needed to load the data, such as the sport, league or match, plus your IP address as part of any internet connection. No account is needed.</li>
-          <li><strong>Favorites and settings</strong>: the teams, leagues and players you follow and your settings are stored only on your device.</li>
+          <li><strong>Scores and news</strong>: match data, standings and news are loaded from third-party sports data providers. These requests carry only what is needed to load the data, such as the sport, league, team, player or match you open and the words you type in Search, plus your IP address as part of any internet connection. No account is needed.</li>
+          <li><strong>Favorites and settings</strong>: the teams, leagues and players you follow, your recent searches and your settings are stored on your device and never sent to us. If Android backup is turned on, your phone may also keep a copy in your own Google account.</li>
           <li><strong>Match alerts</strong> (optional): if you allow notifications, the App checks your followed matches in the background and notifies you of kick-off, goals and results.</li>
           <li><strong>No ads, no purchases</strong>: the current version shows no ads and sells nothing.</li>
-          <li><strong>Services</strong>: Firebase Analytics, Crashlytics and Remote Config.</li>
+          <li><strong>Services</strong>: Firebase Analytics, Crashlytics and Remote Config, and Google Play in-app updates and reviews.</li>
         </ul>
 
         <h3 id="app-easy-piano">Easy Piano</h3>
@@ -708,7 +708,7 @@
           <table class="svc">
             <thead><tr><th style="width:34%">Loại dữ liệu</th><th>Bên xử lý</th><th>Mục đích</th><th>Chia sẻ với</th></tr></thead>
             <tbody>
-              <tr><td>Vị trí gần đúng (suy ra từ địa chỉ IP)</td><td>Google Mobile Ads SDK</td><td>Quảng cáo, chống gian lận</td><td>Google</td></tr>
+              <tr><td>Vị trí gần đúng (suy ra từ địa chỉ IP)</td><td>Google Mobile Ads SDK, Firebase Analytics</td><td>Quảng cáo, chống gian lận, thống kê sử dụng theo khu vực</td><td>Google</td></tr>
               <tr><td>Hoạt động trong ứng dụng (màn hình đã xem, tính năng đã dùng)</td><td>Firebase Analytics</td><td>Hiểu cách Ứng dụng được dùng để cải thiện</td><td>Google</td></tr>
               <tr><td>Nhật ký lỗi và chẩn đoán</td><td>Firebase Crashlytics</td><td>Tìm và sửa lỗi ứng dụng bị dừng</td><td>Google</td></tr>
               <tr><td>Chẩn đoán (lỗi và hiệu suất của SDK quảng cáo)</td><td>Google Mobile Ads SDK</td><td>Khắc phục sự cố quảng cáo</td><td>Google</td></tr>
@@ -887,11 +887,11 @@
 
         <h3 id="vi-app-scoreline">Scoreline</h3>
         <ul>
-          <li><strong>Tỉ số và tin tức</strong>: dữ liệu trận đấu, bảng xếp hạng và tin tức được tải từ các nhà cung cấp dữ liệu thể thao bên thứ ba. Các yêu cầu này chỉ chứa thông tin cần để tải dữ liệu, như môn, giải hoặc trận, cùng địa chỉ IP của bạn như mọi kết nối Internet. Không cần tài khoản.</li>
-          <li><strong>Mục yêu thích và cài đặt</strong>: đội, giải, cầu thủ bạn theo dõi và cài đặt của bạn chỉ lưu trên thiết bị.</li>
+          <li><strong>Tỉ số và tin tức</strong>: dữ liệu trận đấu, bảng xếp hạng và tin tức được tải từ các nhà cung cấp dữ liệu thể thao bên thứ ba. Các yêu cầu này chỉ chứa thông tin cần để tải dữ liệu, như môn, giải, đội, cầu thủ hoặc trận bạn mở và chữ bạn gõ khi tìm kiếm, cùng địa chỉ IP của bạn như mọi kết nối Internet. Không cần tài khoản.</li>
+          <li><strong>Mục yêu thích và cài đặt</strong>: đội, giải, cầu thủ bạn theo dõi, các tìm kiếm gần đây và cài đặt của bạn được lưu trên thiết bị và không bao giờ gửi cho chúng tôi. Nếu bật sao lưu Android, điện thoại có thể giữ thêm một bản trong tài khoản Google của chính bạn.</li>
           <li><strong>Thông báo trận đấu</strong> (tùy chọn): nếu bạn cho phép thông báo, Ứng dụng kiểm tra các trận bạn theo dõi ở chế độ nền và báo khi bắt đầu, có bàn thắng và kết thúc.</li>
           <li><strong>Không quảng cáo, không mua hàng</strong>: phiên bản hiện tại không hiện quảng cáo và không bán gì.</li>
-          <li><strong>Dịch vụ</strong>: Firebase Analytics, Crashlytics và Remote Config.</li>
+          <li><strong>Dịch vụ</strong>: Firebase Analytics, Crashlytics và Remote Config, cập nhật và đánh giá trong ứng dụng của Google Play.</li>
         </ul>
 
         <h3 id="vi-app-easy-piano">Easy Piano</h3>
