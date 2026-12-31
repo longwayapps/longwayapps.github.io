@@ -460,7 +460,7 @@
         </ul>
         <h3 id="app-compassfree">Compass (formerly Compass Free)</h3>
         <ul>
-          <li><strong>Location</strong> (optional, only if you allow it): your coordinates are used to show your position, address, map, weather, and the Qibla, sun and moon directions on the Find Direction screen (these directions are calculated on your device only). To get the weather, the coordinates are sent to Open-Meteo (api.open-meteo.com). Map tiles are loaded from OpenFreeMap and satellite images from Esri, which receive the map area you are viewing. Your address is looked up with your phone's built-in Android geocoder. We do not store your location on any server of ours. The weather is cached on your device for 60 minutes.</li>
+          <li><strong>Location</strong> (optional, only if you allow it): your coordinates are used to show your position, address, map, weather, and the Qibla, sun and moon directions on the Find Direction screen (these directions are calculated on your device only). To get the weather, your coordinates, rounded to two decimals (about 1 km), are sent to MET Norway (api.met.no). Map tiles are loaded from OpenFreeMap and satellite images from Esri, which receive the map area you are viewing. Your address is looked up with your phone's built-in Android geocoder. We do not store your location on any server of ours. The last forecast is kept on your device until a newer one is ready.</li>
           <li><strong>Camera</strong> (optional): used only to show the live view behind the compass in Camera and Telescope modes. No photo or video is taken or saved.</li>
           <li><strong>Sensors</strong>: the magnetometer and accelerometer power the compass and the spirit level. Their readings stay on your device.</li>
           <li><strong>Sharing</strong>: your coordinates leave the App through copy or share only when you tap Copy or Share.</li>
@@ -622,7 +622,7 @@
         <p>This policy is published in English and Vietnamese. If the two versions differ, the English version prevails, unless the law where you live requires otherwise.</p>
         <h3>Version history</h3>
         <ul class="history">
-          <li><b>December 31, 2026</b> Several Apps have new names; section 07 shows the new name with the former one in brackets. What the Apps collect has not changed with the names.</li>
+          <li><b>December 31, 2026</b> Several Apps have new names; section 07 shows the new name with the former one in brackets. What the Apps collect has not changed with the names. Compass now gets its weather from MET Norway instead of Open-Meteo.</li>
           <li><b>December 30, 2026</b> Added Clone Box, Squiggle Tunes and Flipjoy to section 07.</li>
           <li><b>December 29, 2026</b> Scoreline can now offer an optional Premium subscription (section 07).</li>
           <li><b>December 21, 2026</b> Multiply Math Pro is now marked as designed for children and families (section 07), and section 10 explains which Apps follow the Google Play Families policy.</li>
@@ -1028,7 +1028,7 @@
         </ul>
         <h3 id="vi-app-compassfree">Compass (trước là Compass Free)</h3>
         <ul>
-          <li><strong>Vị trí</strong> (tuỳ chọn, chỉ khi bạn cho phép): toạ độ của bạn được dùng để hiện vị trí, địa chỉ, bản đồ, thời tiết và hướng Qibla, mặt trời, mặt trăng ở màn Tìm hướng (các hướng này chỉ được tính trên máy). Để lấy thời tiết, toạ độ được gửi tới Open-Meteo (api.open-meteo.com). Bản đồ được tải từ OpenFreeMap và ảnh vệ tinh từ Esri; các dịch vụ này nhận vùng bản đồ bạn đang xem. Địa chỉ được tra bằng bộ geocoder có sẵn của Android trên máy. Chúng tôi không lưu vị trí của bạn trên máy chủ nào của chúng tôi. Thời tiết được lưu tạm trên máy 60 phút.</li>
+          <li><strong>Vị trí</strong> (tuỳ chọn, chỉ khi bạn cho phép): toạ độ của bạn được dùng để hiện vị trí, địa chỉ, bản đồ, thời tiết và hướng Qibla, mặt trời, mặt trăng ở màn Tìm hướng (các hướng này chỉ được tính trên máy). Để lấy thời tiết, toạ độ đã làm tròn đến hai chữ số thập phân (khoảng 1 km) được gửi tới MET Norway (api.met.no). Bản đồ được tải từ OpenFreeMap và ảnh vệ tinh từ Esri; các dịch vụ này nhận vùng bản đồ bạn đang xem. Địa chỉ được tra bằng bộ geocoder có sẵn của Android trên máy. Chúng tôi không lưu vị trí của bạn trên máy chủ nào của chúng tôi. Dự báo gần nhất được lưu trên máy tới khi có bản mới hơn.</li>
           <li><strong>Camera</strong> (tuỳ chọn): chỉ dùng để hiện hình trực tiếp phía sau la bàn ở chế độ Camera và Kính viễn vọng. Ứng dụng không chụp hay lưu ảnh, video.</li>
           <li><strong>Cảm biến</strong>: cảm biến từ trường và gia tốc dùng cho la bàn và thước thủy. Số đo chỉ ở trên máy.</li>
           <li><strong>Chia sẻ</strong>: toạ độ chỉ rời khỏi ứng dụng khi bạn bấm Sao chép hoặc Chia sẻ.</li>
@@ -1190,7 +1190,7 @@
         <p>Chính sách này có bản tiếng Anh và tiếng Việt. Nếu hai bản có khác biệt, bản tiếng Anh được ưu tiên, trừ khi pháp luật nơi bạn sống quy định khác.</p>
         <h3>Lịch sử phiên bản</h3>
         <ul class="history">
-          <li><b>31/12/2026</b> Một số Ứng dụng đổi tên; mục 07 ghi tên mới kèm tên cũ trong ngoặc. Việc đổi tên không làm thay đổi dữ liệu mà Ứng dụng thu thập.</li>
+          <li><b>31/12/2026</b> Một số Ứng dụng đổi tên; mục 07 ghi tên mới kèm tên cũ trong ngoặc. Việc đổi tên không làm thay đổi dữ liệu mà Ứng dụng thu thập. Compass nay lấy thời tiết từ MET Norway thay cho Open-Meteo.</li>
           <li><b>30/12/2026</b> Bổ sung Clone Box, Squiggle Tunes và Flipjoy vào mục 07.</li>
           <li><b>29/12/2026</b> Scoreline có thể có gói Premium tuỳ chọn (mục 07).</li>
           <li><b>21/12/2026</b> Multiply Math Pro được ghi là thiết kế cho trẻ em và gia đình (mục 07), mục 10 nói rõ Ứng dụng nào tuân theo chính sách Gia đình của Google Play.</li>
